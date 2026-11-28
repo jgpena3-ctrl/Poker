@@ -73,10 +73,12 @@ class AsistenteLiveGUI:
                         command=self._toggle_topmost).pack(side=tk.LEFT)
 
         # Palomita de comision: activa = 3% / 0.3 BB; inactiva = 5% / 2.5 BB.
-        self.rake_var = tk.BooleanVar(value=True)
+        self.rake_var = tk.BooleanVar(value=False)
         ttk.Checkbutton(top, text='Comision 3% / 0.3 BB',
                         variable=self.rake_var,
                         command=self._toggle_rake).pack(side=tk.LEFT, padx=(10, 0))
+        # Sincronizar el default (alta) con el modulo al arrancar
+        self._toggle_rake()
         self.root.attributes('-topmost', True)
 
         # -- Players (nombres, posición, cartas manuales) --

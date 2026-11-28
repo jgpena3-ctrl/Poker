@@ -57,8 +57,8 @@ def _input(*, n=2, street='river', stacks=None, contributions=None,
            response_sizes=None, pending=None, statuses=None,
            action_space_complete=True, hero_future_sizes=None, history=(),
            board=None):
-    board = board or (RIVER if street == 'river' else
-                      RIVER[:4] if street == 'turn' else RIVER[:3])
+    board = board or ({'preflop': (), 'flop': RIVER[:3],
+                       'turn': RIVER[:4], 'river': RIVER}[street])
     state = interpret_mw_state(_raw_state(
         n_opponents=n, street=street, stacks=stacks,
         contributions=contributions, statuses=statuses, board=board,
@@ -739,6 +739,28 @@ def test_turn_raise_and_fold_reaches_river_runout():
                for context in provider.calls)
 
 
+def test_preflop_closes_and_advances_to_flop():
+    data = _input(
+        n=2, street='preflop', stacks={'hero': 50.0, 'v1': 5.0, 'v2': 5.0},
+        response_sizes={}, pending=None,
+        history=())
+    provider = _ConditionalSyntheticProvider({
+        'v1': {'check': 99, 'all_in': 1},
+        'v2': {'check': 99, 'all_in': 1},
+    })
+    result = evaluate_mw_action_tree(
+        data, [ActionSpec('check', 0.0)], provider,
+        limits=MWTreeLimits(runout_samples=2, exact_equity=False,
+                            max_nodes=100, timeout_seconds=10.0))
+    assert any(trace.get('from_street') == 'preflop'
+               and trace.get('to_street') == 'flop'
+               for trace in result.actions[0].chance_evidence)
+    flop_nodes = [row for row in result.actions[0].response_evidence
+                  if row.get('street') == 'flop']
+    assert flop_nodes
+    assert all(len(row['board']) == 3 for row in flop_nodes)
+
+
 def test_exact_showdown_tie_on_shared_board_returns_one_third_pot():
     royal = ('Ah', 'Kh', 'Qh', 'Jh', 'Th')
     data = _input(n=2, street='river', board=royal, pending=())
@@ -975,3 +997,186 @@ def test_sidepots_built_from_multiple_streets_feed_each_layer(monkeypatch):
     assert result.actions[0].ev == pytest.approx(75.0 * 0.5 + 30.0 * 0.7)
     assert set(seen) == {('v1', 'v2'), ('v1',)}
     assert result.actions[0].status == 'provisional'
+
+
+def test_independent_ev_calculation_for_bet_scenario(monkeypatch):
+    # Scenario: hero bets 5, rival folds (30%) or calls all-in (70%).
+    # Equity on call = 0.6. Expected EV = 0.3*40 + 0.7*25 = 29.5.
+    data = _input(n=1, street='river',
+                  stacks={'hero': 50.0, 'v1': 5.0},
+                  contributions={'hero': 20.0, 'v1': 20.0})
+    # Override ranges to known for v1
+    from motor.mw_ranges import OpponentRangeState
+    a, b = sorted((card_id('Kc'), card_id('Kd')))
+    combo_index = int(np.flatnonzero((COMBO0 == a) & (COMBO1 == b))[0])
+    posterior = np.zeros(N_COMBOS); posterior[combo_index] = 1.0
+    data.ranges['v1'] = OpponentRangeState(
+        identity='v1', position='SB', posterior=posterior,
+        source='synthetic known', source_kind='known',
+        coverage='exact', complete=True, known_cards=('Kc', 'Kd'))
+    provider = _ConditionalSyntheticProvider({'v1': {'fold': 3, 'all_in': 7}})
+    real = mw_tree.calculate_multiway_equity
+    
+    def spy(hero_hand, board, opponents, **kwargs):
+        return SimpleNamespace(
+            equity=0.6, exact=True, standard_error=0.0,
+            limitations=(), model='synthetic_exact',
+            opponents=tuple(r.identity for r in opponents))
+    
+    monkeypatch.setattr(mw_tree, 'calculate_multiway_equity', spy)
+    monkeypatch.setattr(mw_tree, 'equity_to_showdown',
+                        lambda *a, **k: SimpleNamespace(
+                            value=0.6, method='river_exact',
+                            uncertainty_reason=None))
+    result = evaluate_mw_action_tree(
+        data, [ActionSpec('bet', 5.0)], provider,
+        limits=MWTreeLimits(max_nodes=100, timeout_seconds=10.0))
+    action = result.actions[0]
+    assert action.ev is not None
+    assert action.ev == pytest.approx(29.5, abs=1e-6)
+    assert action.status == 'provisional'  # synthetic inputs
+
+
+def test_call_ev_without_future_raise_sizes_when_stack_limits_raise(monkeypatch):
+    # Hero faces bet of 5, stack=5 (call is all-in, no raise possible).
+    # Tree should NOT require hero_future_sizes. EV_call = equity*(pot+10)-5.
+    raw = {
+        'hero_id': 'hero', 'street': 'river', 'board': list(RIVER),
+        'pot': 45.0,
+        'players': [
+            {'identity': 'hero', 'position': 'BTN', 'status': 'active',
+             'hole_cards': list(HERO), 'stack': 5.0, 'contribution': 20.0},
+            {'identity': 'v1', 'position': 'SB', 'status': 'active',
+             'hole_cards': list(HANDS['v1']), 'stack': 5.0,
+             'contribution': 25.0},
+        ],
+        'actions': [{'index': 0, 'player_id': 'v1', 'action': 'bet',
+                     'street': 'river', 'amount': 5.0, 'facing': None}],
+        'sequence_complete': True,
+        'decision': {'actor_id': 'hero', 'to_call': 5.0,
+                     'facing_action': {'player_id': 'v1', 'action': 'bet',
+                                       'amount': 5.0}},
+    }
+    state = interpret_mw_state(raw)
+    from motor.mw_ranges import OpponentRangeState
+    a, b = sorted((card_id('Kc'), card_id('Kd')))
+    combo_index = int(np.flatnonzero((COMBO0 == a) & (COMBO1 == b))[0])
+    posterior = np.zeros(N_COMBOS); posterior[combo_index] = 1.0
+    ranges = {'v1': OpponentRangeState(
+        identity='v1', position='SB', posterior=posterior,
+        source='synthetic known', source_kind='known',
+        coverage='exact', complete=True, known_cards=('Kc', 'Kd'))}
+    data = MWTreeInput(
+        state=state, ranges=ranges,
+        street_bets={'hero': 0.0, 'v1': 5.0},
+        action_order=('v1',), pending_opponents=(),
+        min_bet=5.0, min_raise=5.0,
+        action_order_source='synthetic', pending_source='synthetic',
+        response_sizes={}, action_space_complete=True,
+        action_space_scope='synthetic call/fold')
+    monkeypatch.setattr(mw_tree, 'calculate_multiway_equity',
+                        lambda *a, **k: SimpleNamespace(
+                            equity=0.3, exact=True, standard_error=0.0,
+                            limitations=(), model='synthetic_exact',
+                            opponents=('v1',)))
+    monkeypatch.setattr(mw_tree, 'equity_to_showdown',
+                        lambda *a, **k: SimpleNamespace(
+                            value=0.3, method='river_exact',
+                            uncertainty_reason=None))
+    result = evaluate_mw_action_tree(
+        data, [ActionSpec('call', 5.0), ActionSpec('fold', 0.0)],
+        _ConditionalSyntheticProvider(),
+        limits=MWTreeLimits(max_nodes=100, timeout_seconds=10.0))
+    # call EV = 0.3*50 - 5 = 10
+    assert result.actions[0].ev == pytest.approx(10.0, abs=1e-6)
+    # fold EV = 0
+    assert result.actions[1].ev == pytest.approx(0.0, abs=1e-6)
+
+
+def test_independent_ev_check_vs_check_scenario(monkeypatch):
+    # Hero checks, rival checks -> terminal. EV = pot * equity.
+    data = _input(n=1, street='river',
+                  stacks={'hero': 50.0, 'v1': 5.0},
+                  contributions={'hero': 20.0, 'v1': 20.0},
+                  pending=())
+    from motor.mw_ranges import OpponentRangeState
+    a, b = sorted((card_id('Kc'), card_id('Kd')))
+    combo_index = int(np.flatnonzero((COMBO0 == a) & (COMBO1 == b))[0])
+    posterior = np.zeros(N_COMBOS); posterior[combo_index] = 1.0
+    data.ranges['v1'] = OpponentRangeState(
+        identity='v1', position='SB', posterior=posterior,
+        source='synthetic known', source_kind='known',
+        coverage='exact', complete=True, known_cards=('Kc', 'Kd'))
+    monkeypatch.setattr(mw_tree, 'calculate_multiway_equity',
+                        lambda *a, **k: SimpleNamespace(
+                            equity=0.4, exact=True, standard_error=0.0,
+                            limitations=(), model='synthetic_exact',
+                            opponents=('v1',)))
+    monkeypatch.setattr(mw_tree, 'equity_to_showdown',
+                        lambda *a, **k: SimpleNamespace(
+                            value=0.4, method='river_exact',
+                            uncertainty_reason=None))
+    result = evaluate_mw_action_tree(
+        data, [ActionSpec('check', 0.0)], _ConditionalSyntheticProvider(),
+        limits=MWTreeLimits(max_nodes=100, timeout_seconds=10.0))
+    action = result.actions[0]
+    # pot=40, equity=0.4, hero_added=0 -> EV=16
+    assert action.ev == pytest.approx(16.0, abs=1e-6)
+
+
+def test_independent_ev_call_vs_fold_scenario(monkeypatch):
+    # Hero faces bet of 5, calls (stack 50). Rival equity 0.3.
+    # EV_call = 0.3*(40+10) - 5 = 15-5 = 10. EV_fold = 0.
+    raw = {
+        'hero_id': 'hero', 'street': 'river', 'board': list(RIVER),
+        'pot': 45.0,
+        'players': [
+            {'identity': 'hero', 'position': 'BTN', 'status': 'active',
+             'hole_cards': list(HERO), 'stack': 50.0, 'contribution': 20.0},
+            {'identity': 'v1', 'position': 'SB', 'status': 'active',
+             'hole_cards': list(HANDS['v1']), 'stack': 5.0,
+             'contribution': 25.0},
+        ],
+        'actions': [{'index': 0, 'player_id': 'v1', 'action': 'bet',
+                     'street': 'river', 'amount': 5.0, 'facing': None}],
+        'sequence_complete': True,
+        'decision': {'actor_id': 'hero', 'to_call': 5.0,
+                     'facing_action': {'player_id': 'v1', 'action': 'bet',
+                                       'amount': 5.0}},
+    }
+    state = interpret_mw_state(raw)
+    from motor.mw_ranges import OpponentRangeState
+    a, b = sorted((card_id('Kc'), card_id('Kd')))
+    combo_index = int(np.flatnonzero((COMBO0 == a) & (COMBO1 == b))[0])
+    posterior = np.zeros(N_COMBOS); posterior[combo_index] = 1.0
+    ranges = {'v1': OpponentRangeState(
+        identity='v1', position='SB', posterior=posterior,
+        source='synthetic known', source_kind='known',
+        coverage='exact', complete=True, known_cards=('Kc', 'Kd'))}
+    data = MWTreeInput(
+        state=state, ranges=ranges,
+        street_bets={'hero': 0.0, 'v1': 5.0},
+        action_order=('v1',), pending_opponents=(),
+        min_bet=5.0, min_raise=5.0,
+        action_order_source='synthetic', pending_source='synthetic',
+        response_sizes={}, action_space_complete=True,
+        action_space_scope='synthetic call/fold')
+    from dataclasses import replace
+    data = replace(data, pending_opponents=())
+    monkeypatch.setattr(mw_tree, 'calculate_multiway_equity',
+                        lambda *a, **k: SimpleNamespace(
+                            equity=0.3, exact=True, standard_error=0.0,
+                            limitations=(), model='synthetic_exact',
+                            opponents=('v1',)))
+    monkeypatch.setattr(mw_tree, 'equity_to_showdown',
+                        lambda *a, **k: SimpleNamespace(
+                            value=0.3, method='river_exact',
+                            uncertainty_reason=None))
+    result = evaluate_mw_action_tree(
+        data, [ActionSpec('call', 5.0), ActionSpec('fold', 0.0)],
+        _ConditionalSyntheticProvider(),
+        limits=MWTreeLimits(max_nodes=100, timeout_seconds=10.0))
+    call_ev = result.actions[0].ev
+    fold_ev = result.actions[1].ev
+    assert call_ev == pytest.approx(10.0, abs=1e-6)
+    assert fold_ev == pytest.approx(0.0, abs=1e-6)

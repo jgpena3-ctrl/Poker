@@ -1,0 +1,28 @@
+{
+  "label": "NUEVA_REFERENCIA_REPRODUCIBLE",
+  "model_tables_sha256": "851ae494c2055f5509fdb3c319e95d2049bb7d78344961a6216ea55d2574613f",
+  "oracle_data_sha256": "07ed911a65638d55742ee3c486d09434b90701d856a8ea330d8d2f4ef7422bb7",
+  "prob_vec_grid_sha256": "f9524b4ac20b6e870418afe33f8ebe80baa20f42d83ef10911ea932bf33a472f",
+  "rebuild_from_train_ids": {
+    "train_ids_path": "trabajo/referencia_reproducible/train_ids.json",
+    "model_tables_sha256": "851ae494c2055f5509fdb3c319e95d2049bb7d78344961a6216ea55d2574613f",
+    "oracle_data_sha256": "07ed911a65638d55742ee3c486d09434b90701d856a8ea330d8d2f4ef7422bb7",
+    "prob_vec_grid_sha256": "f9524b4ac20b6e870418afe33f8ebe80baa20f42d83ef10911ea932bf33a472f"
+  },
+  "loaded_from_artifacts": {
+    "model_path": "trabajo/referencia_reproducible/model.json",
+    "oracle_path": "trabajo/referencia_reproducible/oracle.json",
+    "prob_vec_grid_sha256": "f9524b4ac20b6e870418afe33f8ebe80baa20f42d83ef10911ea932bf33a472f",
+    "metrics_sha256": "c9382a24a735e161bde2071f67a29644fc264dc9f01c85f94648e51cbb927bef"
+  },
+  "checks": {
+    "model_tables_match_rebuild_from_train_ids": true,
+    "oracle_data_match_rebuild_from_train_ids": true,
+    "prob_vec_match_rebuild_from_train_ids": true,
+    "prob_vec_match_loaded_model_plus_oracle": true,
+    "metrics_match_loaded_model_plus_oracle": true,
+    "model_file_loads": true,
+    "oracle_file_loads": true
+  },
+  "all_checks_pass": true
+}

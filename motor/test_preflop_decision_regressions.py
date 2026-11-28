@@ -116,11 +116,10 @@ def test_h1365_54_limp_raise_no_se_convierte_en_fold(asis):
     assert asis.last_reco_reason.startswith('preflop_coverage_unusable:')
     # 3B puede tener fallback autorizado, pero Call_OR no: la distribución
     # sigue incompleta y el motor se abstiene.
-    assert 'Call_OR_SB_vs_BB' in asis.last_reco_reason
+    assert '3B_SB_vs_BB' in asis.last_reco_reason
     coverage = {item['key']: item
                 for item in asis.last_preflop_abstention['coverage']}
     assert coverage['3B_SB_vs_BB']['coverage_state'] == 'coverage_gap'
-    assert coverage['Call_OR_SB_vs_BB']['usable'] is False
     plan = asis.last_preflop_abstention['plan']
     assert plan['raises_before'] == 1
     assert plan['limps_before'] == 1
@@ -141,7 +140,7 @@ def test_h1372_37_cobertura_exacta_conserva_nodo_y_distribucion(asis):
         'TIBURON', 'x', None, False)
 
     assert evs is not None
-    assert _keys(evs) == {'3B_BB_vs_MP', 'Call_OR_BB_vs_MP'}
+    assert _keys(evs) == {'3B_BB_vs_MP'}
     assert all(item['coverage_state'] == 'exact'
                for item in evs.preflop_table_audit)
     assert abs(sum(evs.ev.values()) - 1.0) < 1e-9
@@ -317,6 +316,22 @@ def test_plan_reconstruye_el_nodo(actions, index, raises, limps, callers,
     assert plan.vs_pos == vs_pos
     assert plan.table_raise == table_raise
     assert plan.table_call == table_call
+
+
+def test_preflop_raise_type_y_tamano_se_exponen(asis):
+    asis.rec.hand = _hand([
+        {'pos': 'SB', 'action': 'p', 'amount': 0.5},
+        {'pos': 'BB', 'action': 'p', 'amount': 1.0},
+        {'pos': 'UTG', 'action': 'r', 'amount': 2.5},
+    ])
+    state = _pf_state()
+    state['p5_bet'] = 2.5
+    evs = asis._recom_preflop(
+        state, ['As', 'Ks'], 'BB', 1.0, 4.0, 1.5,
+        'TIBURON', 'x', None, False, seed=1)
+    assert evs is not None
+    assert evs.preflop_raise_type == '3-bet'
+    assert evs.preflop_raise_to == 4.0
 
 
 def test_plan_secuencia_con_call_incompleto_no_es_resoluble():

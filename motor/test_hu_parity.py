@@ -127,6 +127,32 @@ def test_parity_uses_live_engine_and_keeps_recommendation_provisional(tmp_path):
     assert not (tmp_path / 'hands_parity.jsonl').exists()
 
 
+def test_in_memory_abstention_diagnostic_splits_coverage_and_integrity(
+        tmp_path):
+    assistant = _assistant(tmp_path)
+    for reason, street, position, to_call in (
+            ('not_heads_up:5_active', 'preflop', None, 0.0),
+            ('initial_range_unresolved_or_uncovered:missing',
+             'flop', 'SB', 4.0),
+            ('preflop_distribution_incomplete:3B_BB_non_binary_value=0.25',
+             'preflop', 'BB', 2.5)):
+        assistant._record_abstention(SimpleNamespace(
+            canonical_reason=reason,
+            state=SimpleNamespace(reason=None, status='unresolved',
+                                  street=street, hero_position=position,
+                                  to_call=to_call)))
+
+    summary = assistant.abstention_summary()
+    assert summary['total'] == 3
+    assert summary['by_category'] == {
+        'coverage': 1, 'integrity': 1, 'strategic': 1}
+    assert summary['by_node'] == {'preflop': 2, 'postflop': 1}
+    coverage = next(row for row in summary['rows']
+                    if row['category'] == 'coverage')
+    assert (coverage['hero_pos'], coverage['street'], coverage['facing']) == (
+        'SB', 'flop', 'facing')
+
+
 def test_parity_outcome_is_a_separate_posterior_event(tmp_path):
     assistant = _assistant(tmp_path)
     first = assistant.register_analysis(assistant.analyze())

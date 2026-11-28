@@ -1,0 +1,2791 @@
+{
+  "format": "oracle_build_v1",
+  "hands": 701,
+  "observaciones": 6934,
+  "profiles": [
+    [
+      "Jarduan",
+      "TIBURON"
+    ],
+    [
+      "NESANVAR",
+      "TIBURON"
+    ],
+    [
+      "Pipaaf182",
+      "TIBURON"
+    ],
+    [
+      "mur420",
+      "PEZ"
+    ],
+    [
+      "Hachirama",
+      "TIBURON"
+    ],
+    [
+      "Juanmabm",
+      "TIBURON"
+    ],
+    [
+      "JHONCASH",
+      "TIBURON"
+    ],
+    [
+      "DominoSaurio",
+      "TIBURON"
+    ],
+    [
+      "Arquejandro",
+      "TIBURON"
+    ],
+    [
+      "Jeffer30bog",
+      "PEZ"
+    ],
+    [
+      "Mateo",
+      "PEZ"
+    ],
+    [
+      "Hellfish1",
+      "PEZ"
+    ],
+    [
+      "Mira90",
+      "PEZ"
+    ],
+    [
+      "Juanfelipe1",
+      "PEZ"
+    ],
+    [
+      "Santiago ja",
+      "PEZ"
+    ],
+    [
+      "Andresyjeymi",
+      "PEZ"
+    ],
+    [
+      "Andreayjeymi",
+      "PEZ"
+    ],
+    [
+      "Valentina22",
+      "PEZ"
+    ],
+    [
+      "Elyessi27",
+      "PEZ"
+    ],
+    [
+      "Geilyn21",
+      "PEZ"
+    ],
+    [
+      "Maicolp",
+      "PEZ"
+    ],
+    [
+      "Johan Otero",
+      "TIBURON"
+    ],
+    [
+      "KappaxSlayer",
+      "PEZ"
+    ],
+    [
+      "MegustanLas...",
+      "PEZ"
+    ],
+    [
+      "SamPachero30",
+      "TIBURON"
+    ],
+    [
+      "ComboHunter",
+      "TIBURON"
+    ],
+    [
+      "LaloMora",
+      "TIBURON"
+    ],
+    [
+      "SAE_AAAA",
+      "TIBURON"
+    ],
+    [
+      "JuanPApada",
+      "TIBURON"
+    ],
+    [
+      "Zenin15",
+      "PEZ"
+    ],
+    [
+      "Rolitoyerda",
+      "PEZ"
+    ],
+    [
+      "triki12",
+      "TIBURON"
+    ],
+    [
+      "oscar123",
+      "TIBURON"
+    ],
+    [
+      "Irene_giraldo",
+      "TIBURON"
+    ],
+    [
+      "trombosis2.0",
+      "PEZ"
+    ],
+    [
+      "Nnn1",
+      "PEZ"
+    ],
+    [
+      "CCE",
+      "PEZ"
+    ],
+    [
+      "Mauroparley",
+      "PEZ"
+    ],
+    [
+      "JhonvyB",
+      "PEZ"
+    ],
+    [
+      "RMF99",
+      "PEZ"
+    ],
+    [
+      "JohanV.",
+      "PEZ"
+    ],
+    [
+      "LolaMora",
+      "TIBURON"
+    ],
+    [
+      "Danjer",
+      "PEZ"
+    ],
+    [
+      "Mur420",
+      "PEZ"
+    ],
+    [
+      "kiluaak",
+      "TIBURON"
+    ],
+    [
+      "pardoKing",
+      "TIBURON"
+    ],
+    [
+      "HarryPoker18",
+      "TIBURON"
+    ],
+    [
+      "CamiloG208",
+      "TIBURON"
+    ],
+    [
+      "anro",
+      "PEZ"
+    ],
+    [
+      "ALKILADO",
+      "TIBURON"
+    ],
+    [
+      "Juanpablogrz",
+      "PEZ"
+    ],
+    [
+      "LUIS-DIAZ",
+      "TIBURON"
+    ],
+    [
+      "Bigmac14",
+      "PEZ"
+    ],
+    [
+      "Chang2113",
+      "PEZ"
+    ],
+    [
+      "Deyffan",
+      "PEZ"
+    ],
+    [
+      "Onix22",
+      "TIBURON"
+    ],
+    [
+      "Pechugo",
+      "PEZ"
+    ],
+    [
+      "man1",
+      "TIBURON"
+    ],
+    [
+      "Isagomez",
+      "PEZ"
+    ],
+    [
+      "Iker69",
+      "PEZ"
+    ],
+    [
+      "Davile",
+      "PEZ"
+    ],
+    [
+      "Jhordanbtc",
+      "PEZ"
+    ],
+    [
+      "Rompechuchas",
+      "PEZ"
+    ],
+    [
+      "Jorish29",
+      "PEZ"
+    ],
+    [
+      "Jonatantarra",
+      "PEZ"
+    ],
+    [
+      "Goldy7",
+      "PEZ"
+    ],
+    [
+      "dollarbill",
+      "PEZ"
+    ],
+    [
+      "Samuel1598",
+      "PEZ"
+    ],
+    [
+      "Deftones",
+      "TIBURON"
+    ],
+    [
+      "Mrcash",
+      "TIBURON"
+    ],
+    [
+      "santibenavides",
+      "TIBURON"
+    ],
+    [
+      "otb_RedBaron",
+      "TIBURON"
+    ],
+    [
+      "Franco1603",
+      "PEZ"
+    ],
+    [
+      "AZ de A",
+      "PEZ"
+    ],
+    [
+      "bsaghv4",
+      "PEZ"
+    ],
+    [
+      "Edup",
+      "PEZ"
+    ],
+    [
+      "Lprieto11",
+      "PEZ"
+    ],
+    [
+      "Juancuellar987",
+      "PEZ"
+    ],
+    [
+      "maestrodelbluff",
+      "TIBURON"
+    ],
+    [
+      "Danielev",
+      "TIBURON"
+    ],
+    [
+      "Tatan29",
+      "PEZ"
+    ],
+    [
+      "CorajeRaise",
+      "TIBURON"
+    ],
+    [
+      "JS99",
+      "TIBURON"
+    ],
+    [
+      "David P.",
+      "PEZ"
+    ],
+    [
+      "Doffy707",
+      "TIBURON"
+    ],
+    [
+      "mommya",
+      "TIBURON"
+    ],
+    [
+      "Memelo",
+      "PEZ"
+    ],
+    [
+      "Matgar",
+      "TIBURON"
+    ],
+    [
+      "Freddy9212",
+      "PEZ"
+    ],
+    [
+      "SunGodNika",
+      "TIBURON"
+    ],
+    [
+      "Hector1320",
+      "PEZ"
+    ],
+    [
+      "Davi-Ari",
+      "TIBURON"
+    ],
+    [
+      "Ocampo99",
+      "PEZ"
+    ],
+    [
+      "Juri",
+      "TIBURON"
+    ],
+    [
+      "Juris55",
+      "TIBURON"
+    ],
+    [
+      "N.E.O",
+      "TIBURON"
+    ],
+    [
+      "PardoKing",
+      "TIBURON"
+    ],
+    [
+      "DOGO*",
+      "PEZ"
+    ],
+    [
+      "baam08",
+      "TIBURON"
+    ],
+    [
+      "JaCkFlor",
+      "TIBURON"
+    ],
+    [
+      "JuaGon",
+      "TIBURON"
+    ],
+    [
+      "Cash7",
+      "PEZ"
+    ],
+    [
+      "sergio39",
+      "TIBURON"
+    ],
+    [
+      "Antonia7",
+      "PEZ"
+    ],
+    [
+      "Aneurin",
+      "PEZ"
+    ],
+    [
+      "Krono",
+      "TIBURON"
+    ],
+    [
+      "KoKeB0y92",
+      "PEZ"
+    ],
+    [
+      "jj20",
+      "PEZ"
+    ],
+    [
+      "Waffles",
+      "PEZ"
+    ],
+    [
+      "Rio28",
+      "TIBURON"
+    ],
+    [
+      "Cazadordeputas",
+      "PEZ"
+    ],
+    [
+      "Adrugir",
+      "PEZ"
+    ],
+    [
+      "MuckeDBoY",
+      "TIBURON"
+    ],
+    [
+      "ANJO2017",
+      "TIBURON"
+    ],
+    [
+      "Bogotano26",
+      "TIBURON"
+    ],
+    [
+      "Edgar28",
+      "PEZ"
+    ],
+    [
+      "O$0RL0",
+      "PEZ"
+    ],
+    [
+      "Carupoker",
+      "TIBURON"
+    ],
+    [
+      "Electr0",
+      "PEZ"
+    ],
+    [
+      "Prieto9610",
+      "PEZ"
+    ],
+    [
+      "Oscar.RG",
+      "PEZ"
+    ],
+    [
+      "Capitan spiff",
+      "PEZ"
+    ],
+    [
+      "Sebas420",
+      "PEZ"
+    ],
+    [
+      "RABBUNI",
+      "PEZ"
+    ],
+    [
+      "La_Gaitana",
+      "TIBURON"
+    ],
+    [
+      "vidents",
+      "PEZ"
+    ],
+    [
+      "BLKsoul",
+      "PEZ"
+    ],
+    [
+      "Woons",
+      "PEZ"
+    ],
+    [
+      "BigPapi.",
+      "TIBURON"
+    ],
+    [
+      "Santiagoea10",
+      "TIBURON"
+    ],
+    [
+      "chupapepita",
+      "TIBURON"
+    ],
+    [
+      "papa01",
+      "PEZ"
+    ],
+    [
+      "Silvio",
+      "PEZ"
+    ],
+    [
+      "Sp1609",
+      "PEZ"
+    ],
+    [
+      "Tio88",
+      "TIBURON"
+    ],
+    [
+      "Dannykill",
+      "TIBURON"
+    ],
+    [
+      "proplayer555",
+      "TIBURON"
+    ],
+    [
+      "Santiagovrga",
+      "PEZ"
+    ]
+  ],
+  "granular": [
+    {
+      "key": [
+        "TIBURON",
+        "preflop",
+        "-",
+        "none"
+      ],
+      "cell": {
+        "f": 0.612,
+        "x": 0.058,
+        "c": 0.056,
+        "b": 0.072,
+        "r": 0.202,
+        "sizing_mean": 1.89,
+        "n": 1508
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "preflop",
+        "-",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.72,
+        "x": 0.006,
+        "c": 0.202,
+        "b": 0.002,
+        "r": 0.07,
+        "sizing_mean": 2.155,
+        "n": 904
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "preflop",
+        "-",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.486,
+        "x": 0.0,
+        "c": 0.484,
+        "b": 0.0,
+        "r": 0.029,
+        "sizing_mean": 1.868,
+        "n": 547
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "two_tone",
+        "none"
+      ],
+      "cell": {
+        "f": 0.004,
+        "x": 0.651,
+        "c": 0.0,
+        "b": 0.345,
+        "r": 0.0,
+        "sizing_mean": 0.521,
+        "n": 249
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "two_tone",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.462,
+        "x": 0.0,
+        "c": 0.462,
+        "b": 0.0,
+        "r": 0.077,
+        "sizing_mean": 1.3,
+        "n": 13
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "two_tone",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.575,
+        "x": 0.0,
+        "c": 0.35,
+        "b": 0.0,
+        "r": 0.075,
+        "sizing_mean": 0.772,
+        "n": 40
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "two_tone",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.507,
+        "c": 0.0,
+        "b": 0.493,
+        "r": 0.0,
+        "sizing_mean": 0.507,
+        "n": 150
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "two_tone",
+        "none"
+      ],
+      "cell": {
+        "f": 0.008,
+        "x": 0.64,
+        "c": 0.0,
+        "b": 0.352,
+        "r": 0.0,
+        "sizing_mean": 0.512,
+        "n": 125
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "river",
+        "two_tone",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.562,
+        "c": 0.0,
+        "b": 0.438,
+        "r": 0.0,
+        "sizing_mean": 0.5,
+        "n": 48
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "two_tone",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.69,
+        "c": 0.0,
+        "b": 0.31,
+        "r": 0.0,
+        "sizing_mean": 0.418,
+        "n": 58
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "preflop",
+        "-",
+        "none"
+      ],
+      "cell": {
+        "f": 0.368,
+        "x": 0.095,
+        "c": 0.423,
+        "b": 0.037,
+        "r": 0.077,
+        "sizing_mean": 1.883,
+        "n": 789
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "two_tone",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.793,
+        "x": 0.0,
+        "c": 0.172,
+        "b": 0.0,
+        "r": 0.034,
+        "sizing_mean": 0.431,
+        "n": 29
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "two_tone",
+        "cbet"
+      ],
+      "cell": {
+        "f": 0.488,
+        "x": 0.0,
+        "c": 0.39,
+        "b": 0.0,
+        "r": 0.122,
+        "sizing_mean": 0.821,
+        "n": 41
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "two_tone",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.538,
+        "x": 0.0,
+        "c": 0.462,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 13
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "two_tone",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.452,
+        "x": 0.0,
+        "c": 0.355,
+        "b": 0.0,
+        "r": 0.194,
+        "sizing_mean": 0.834,
+        "n": 31
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "two_tone",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.714,
+        "c": 0.0,
+        "b": 0.286,
+        "r": 0.0,
+        "sizing_mean": 0.499,
+        "n": 199
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "two_tone",
+        "barrel"
+      ],
+      "cell": {
+        "f": 0.552,
+        "x": 0.0,
+        "c": 0.414,
+        "b": 0.0,
+        "r": 0.034,
+        "sizing_mean": 1.099,
+        "n": 29
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "two_tone",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.786,
+        "x": 0.0,
+        "c": 0.179,
+        "b": 0.0,
+        "r": 0.036,
+        "sizing_mean": 1.0,
+        "n": 28
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "preflop",
+        "-",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.644,
+        "x": 0.0,
+        "c": 0.315,
+        "b": 0.0,
+        "r": 0.041,
+        "sizing_mean": 2.146,
+        "n": 73
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "preflop",
+        "-",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.61,
+        "x": 0.0,
+        "c": 0.342,
+        "b": 0.0,
+        "r": 0.048,
+        "sizing_mean": 1.798,
+        "n": 146
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "rainbow",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.66,
+        "c": 0.0,
+        "b": 0.34,
+        "r": 0.0,
+        "sizing_mean": 0.721,
+        "n": 144
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "rainbow",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.628,
+        "c": 0.0,
+        "b": 0.372,
+        "r": 0.0,
+        "sizing_mean": 0.388,
+        "n": 145
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "rainbow",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.667,
+        "x": 0.0,
+        "c": 0.167,
+        "b": 0.0,
+        "r": 0.167,
+        "sizing_mean": 0.732,
+        "n": 6
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "rainbow",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.429,
+        "x": 0.0,
+        "c": 0.524,
+        "b": 0.0,
+        "r": 0.048,
+        "sizing_mean": 0.462,
+        "n": 21
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "two_tone+pair",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.476,
+        "c": 0.0,
+        "b": 0.524,
+        "r": 0.0,
+        "sizing_mean": 0.438,
+        "n": 84
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "two_tone+pair",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.48,
+        "x": 0.0,
+        "c": 0.44,
+        "b": 0.0,
+        "r": 0.08,
+        "sizing_mean": 0.809,
+        "n": 25
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "rainbow",
+        "cbet"
+      ],
+      "cell": {
+        "f": 0.394,
+        "x": 0.0,
+        "c": 0.545,
+        "b": 0.0,
+        "r": 0.061,
+        "sizing_mean": 1.008,
+        "n": 33
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "rainbow",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.857,
+        "x": 0.0,
+        "c": 0.143,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 7
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "rainbow",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.125,
+        "x": 0.0,
+        "c": 0.75,
+        "b": 0.0,
+        "r": 0.125,
+        "sizing_mean": 2.462,
+        "n": 8
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "two_tone+pair",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.836,
+        "c": 0.0,
+        "b": 0.145,
+        "r": 0.018,
+        "sizing_mean": 0.416,
+        "n": 55
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "rainbow+pair",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.438,
+        "c": 0.0,
+        "b": 0.562,
+        "r": 0.0,
+        "sizing_mean": 0.648,
+        "n": 16
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "rainbow+pair",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.571,
+        "x": 0.0,
+        "c": 0.429,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 7
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "two_tone",
+        "cbet"
+      ],
+      "cell": {
+        "f": 0.477,
+        "x": 0.0,
+        "c": 0.5,
+        "b": 0.0,
+        "r": 0.023,
+        "sizing_mean": 0.52,
+        "n": 44
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "river",
+        "two_tone+pair",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.517,
+        "c": 0.0,
+        "b": 0.483,
+        "r": 0.0,
+        "sizing_mean": 0.443,
+        "n": 60
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "two_tone+pair",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.448,
+        "x": 0.0,
+        "c": 0.448,
+        "b": 0.0,
+        "r": 0.103,
+        "sizing_mean": 0.892,
+        "n": 29
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "monotone",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.727,
+        "c": 0.0,
+        "b": 0.273,
+        "r": 0.0,
+        "sizing_mean": 0.417,
+        "n": 22
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "monotone",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.571,
+        "x": 0.0,
+        "c": 0.286,
+        "b": 0.0,
+        "r": 0.143,
+        "sizing_mean": 0.714,
+        "n": 7
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "rainbow+pair",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.667,
+        "c": 0.0,
+        "b": 0.333,
+        "r": 0.0,
+        "sizing_mean": 0.414,
+        "n": 36
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "river",
+        "rainbow+pair",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.792,
+        "c": 0.0,
+        "b": 0.208,
+        "r": 0.0,
+        "sizing_mean": 0.705,
+        "n": 24
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "river",
+        "rainbow+pair",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.385,
+        "x": 0.0,
+        "c": 0.385,
+        "b": 0.0,
+        "r": 0.231,
+        "sizing_mean": 1.197,
+        "n": 13
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "monotone",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.667,
+        "c": 0.0,
+        "b": 0.333,
+        "r": 0.0,
+        "sizing_mean": 0.265,
+        "n": 3
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "two_tone+pair",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.167,
+        "x": 0.0,
+        "c": 0.833,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 6
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "river",
+        "two_tone+pair",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.537,
+        "x": 0.0,
+        "c": 0.366,
+        "b": 0.0,
+        "r": 0.098,
+        "sizing_mean": 1.49,
+        "n": 41
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "monotone",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.609,
+        "c": 0.0,
+        "b": 0.391,
+        "r": 0.0,
+        "sizing_mean": 0.557,
+        "n": 23
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "monotone",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.8,
+        "x": 0.0,
+        "c": 0.2,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 5
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "monotone",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.333,
+        "x": 0.0,
+        "c": 0.667,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 3
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "rainbow",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.442,
+        "c": 0.0,
+        "b": 0.558,
+        "r": 0.0,
+        "sizing_mean": 0.421,
+        "n": 52
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "rainbow",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.698,
+        "c": 0.0,
+        "b": 0.302,
+        "r": 0.0,
+        "sizing_mean": 0.508,
+        "n": 53
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "rainbow",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.25,
+        "x": 0.0,
+        "c": 0.5,
+        "b": 0.0,
+        "r": 0.25,
+        "sizing_mean": 0.625,
+        "n": 4
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "rainbow",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.333,
+        "x": 0.0,
+        "c": 0.667,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 3
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "river",
+        "rainbow",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.611,
+        "c": 0.0,
+        "b": 0.389,
+        "r": 0.0,
+        "sizing_mean": 0.43,
+        "n": 36
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "rainbow",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.714,
+        "x": 0.0,
+        "c": 0.286,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 14
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "rainbow",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.481,
+        "x": 0.0,
+        "c": 0.444,
+        "b": 0.0,
+        "r": 0.074,
+        "sizing_mean": 0.539,
+        "n": 27
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "rainbow",
+        "cbet"
+      ],
+      "cell": {
+        "f": 0.391,
+        "x": 0.0,
+        "c": 0.565,
+        "b": 0.0,
+        "r": 0.043,
+        "sizing_mean": 1.084,
+        "n": 46
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "rainbow",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.538,
+        "x": 0.0,
+        "c": 0.385,
+        "b": 0.0,
+        "r": 0.077,
+        "sizing_mean": 0.519,
+        "n": 13
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "rainbow+pair",
+        "bet"
+      ],
+      "cell": {
+        "f": 1.0,
+        "x": 0.0,
+        "c": 0.0,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 3
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "rainbow",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.526,
+        "c": 0.0,
+        "b": 0.474,
+        "r": 0.0,
+        "sizing_mean": 0.591,
+        "n": 38
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "rainbow+pair",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.767,
+        "c": 0.0,
+        "b": 0.233,
+        "r": 0.0,
+        "sizing_mean": 0.641,
+        "n": 43
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "two_tone+pair",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.467,
+        "x": 0.0,
+        "c": 0.467,
+        "b": 0.0,
+        "r": 0.067,
+        "sizing_mean": 0.22,
+        "n": 15
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "rainbow+pair",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.316,
+        "c": 0.0,
+        "b": 0.684,
+        "r": 0.0,
+        "sizing_mean": 0.635,
+        "n": 19
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "rainbow",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.438,
+        "x": 0.0,
+        "c": 0.5,
+        "b": 0.0,
+        "r": 0.062,
+        "sizing_mean": 0.833,
+        "n": 16
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "rainbow+pair",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.571,
+        "x": 0.0,
+        "c": 0.429,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 7
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "rainbow+pair",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.571,
+        "c": 0.0,
+        "b": 0.429,
+        "r": 0.0,
+        "sizing_mean": 0.505,
+        "n": 14
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "rainbow+pair",
+        "barrel"
+      ],
+      "cell": {
+        "f": 0.4,
+        "x": 0.0,
+        "c": 0.6,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 5
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "two_tone+pair",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.476,
+        "c": 0.0,
+        "b": 0.524,
+        "r": 0.0,
+        "sizing_mean": 0.499,
+        "n": 63
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "rainbow",
+        "barrel"
+      ],
+      "cell": {
+        "f": 0.333,
+        "x": 0.0,
+        "c": 0.6,
+        "b": 0.0,
+        "r": 0.067,
+        "sizing_mean": 0.32,
+        "n": 15
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "two_tone+pair",
+        "cbet"
+      ],
+      "cell": {
+        "f": 0.375,
+        "x": 0.0,
+        "c": 0.375,
+        "b": 0.0,
+        "r": 0.25,
+        "sizing_mean": 1.124,
+        "n": 8
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "two_tone+pair",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.8,
+        "c": 0.0,
+        "b": 0.2,
+        "r": 0.0,
+        "sizing_mean": 0.436,
+        "n": 45
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "two_tone+pair",
+        "none"
+      ],
+      "cell": {
+        "f": 0.014,
+        "x": 0.614,
+        "c": 0.0,
+        "b": 0.371,
+        "r": 0.0,
+        "sizing_mean": 0.423,
+        "n": 70
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "rainbow+pair",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.625,
+        "x": 0.0,
+        "c": 0.375,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 8
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "rainbow+pair",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.667,
+        "x": 0.0,
+        "c": 0.333,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 6
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "river",
+        "two_tone",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.471,
+        "x": 0.0,
+        "c": 0.294,
+        "b": 0.0,
+        "r": 0.235,
+        "sizing_mean": 2.106,
+        "n": 17
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "two_tone",
+        "barrel"
+      ],
+      "cell": {
+        "f": 0.438,
+        "x": 0.0,
+        "c": 0.469,
+        "b": 0.0,
+        "r": 0.094,
+        "sizing_mean": 0.628,
+        "n": 32
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "rainbow",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.556,
+        "x": 0.0,
+        "c": 0.333,
+        "b": 0.0,
+        "r": 0.111,
+        "sizing_mean": 1.249,
+        "n": 18
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "rainbow+pair",
+        "cbet"
+      ],
+      "cell": {
+        "f": 0.583,
+        "x": 0.0,
+        "c": 0.417,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 12
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "two_tone+pair",
+        "barrel"
+      ],
+      "cell": {
+        "f": 0.542,
+        "x": 0.0,
+        "c": 0.375,
+        "b": 0.0,
+        "r": 0.083,
+        "sizing_mean": 0.891,
+        "n": 24
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "two_tone",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.538,
+        "x": 0.0,
+        "c": 0.385,
+        "b": 0.0,
+        "r": 0.077,
+        "sizing_mean": 0.455,
+        "n": 13
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "two_tone",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.3,
+        "x": 0.0,
+        "c": 0.7,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 10
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "two_tone+pair",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.667,
+        "x": 0.0,
+        "c": 0.333,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 3
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "two_tone",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.389,
+        "x": 0.0,
+        "c": 0.556,
+        "b": 0.0,
+        "r": 0.056,
+        "sizing_mean": 1.154,
+        "n": 54
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "two_tone+pair",
+        "cbet"
+      ],
+      "cell": {
+        "f": 0.125,
+        "x": 0.0,
+        "c": 0.625,
+        "b": 0.0,
+        "r": 0.25,
+        "sizing_mean": 0.999,
+        "n": 8
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "two_tone+pair",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.571,
+        "x": 0.0,
+        "c": 0.357,
+        "b": 0.0,
+        "r": 0.071,
+        "sizing_mean": 0.737,
+        "n": 14
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "rainbow+pair",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.75,
+        "x": 0.0,
+        "c": 0.25,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 4
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "rainbow",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.714,
+        "x": 0.0,
+        "c": 0.286,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 7
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "monotone",
+        "donk"
+      ],
+      "cell": {
+        "f": 1.0,
+        "x": 0.0,
+        "c": 0.0,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 5
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "two_tone",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.421,
+        "x": 0.0,
+        "c": 0.526,
+        "b": 0.0,
+        "r": 0.053,
+        "sizing_mean": 0.812,
+        "n": 38
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "two_tone",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.417,
+        "x": 0.0,
+        "c": 0.417,
+        "b": 0.0,
+        "r": 0.167,
+        "sizing_mean": 1.221,
+        "n": 12
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "two_tone",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.571,
+        "x": 0.0,
+        "c": 0.357,
+        "b": 0.0,
+        "r": 0.071,
+        "sizing_mean": 1.207,
+        "n": 14
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "two_tone+pair",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.625,
+        "x": 0.0,
+        "c": 0.125,
+        "b": 0.0,
+        "r": 0.25,
+        "sizing_mean": 1.049,
+        "n": 8
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "two_tone+pair",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.6,
+        "x": 0.0,
+        "c": 0.4,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 15
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "monotone",
+        "cbet"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.0,
+        "c": 0.667,
+        "b": 0.0,
+        "r": 0.333,
+        "sizing_mean": 0.611,
+        "n": 3
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "monotone",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.6,
+        "c": 0.0,
+        "b": 0.4,
+        "r": 0.0,
+        "sizing_mean": 0.57,
+        "n": 5
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "two_tone+pair",
+        "barrel"
+      ],
+      "cell": {
+        "f": 0.5,
+        "x": 0.0,
+        "c": 0.5,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 10
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "two_tone",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.333,
+        "x": 0.0,
+        "c": 0.667,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 3
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "two_tone+pair",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.375,
+        "x": 0.0,
+        "c": 0.625,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 8
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "river",
+        "rainbow",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.611,
+        "x": 0.0,
+        "c": 0.222,
+        "b": 0.0,
+        "r": 0.167,
+        "sizing_mean": 0.891,
+        "n": 18
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "two_tone",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.625,
+        "x": 0.0,
+        "c": 0.375,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 8
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "rainbow+pair",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.333,
+        "x": 0.0,
+        "c": 0.667,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 3
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "rainbow+pair",
+        "cbet"
+      ],
+      "cell": {
+        "f": 0.333,
+        "x": 0.0,
+        "c": 0.667,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 3
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "river",
+        "two_tone+pair",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.833,
+        "x": 0.0,
+        "c": 0.167,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 6
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "rainbow",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.6,
+        "x": 0.0,
+        "c": 0.4,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 5
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "two_tone+pair",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.857,
+        "x": 0.0,
+        "c": 0.143,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 7
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "monotone",
+        "raise"
+      ],
+      "cell": {
+        "f": 1.0,
+        "x": 0.0,
+        "c": 0.0,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 3
+      }
+    }
+  ],
+  "por_facing": [
+    {
+      "key": [
+        "TIBURON",
+        "preflop",
+        "none"
+      ],
+      "cell": {
+        "f": 0.612,
+        "x": 0.058,
+        "c": 0.056,
+        "b": 0.072,
+        "r": 0.202,
+        "sizing_mean": 1.89,
+        "n": 1508
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "preflop",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.72,
+        "x": 0.006,
+        "c": 0.202,
+        "b": 0.002,
+        "r": 0.07,
+        "sizing_mean": 2.155,
+        "n": 904
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "preflop",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.486,
+        "x": 0.0,
+        "c": 0.484,
+        "b": 0.0,
+        "r": 0.029,
+        "sizing_mean": 1.868,
+        "n": 547
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "none"
+      ],
+      "cell": {
+        "f": 0.002,
+        "x": 0.669,
+        "c": 0.0,
+        "b": 0.327,
+        "r": 0.002,
+        "sizing_mean": 0.461,
+        "n": 507
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.613,
+        "x": 0.0,
+        "c": 0.29,
+        "b": 0.0,
+        "r": 0.097,
+        "sizing_mean": 0.753,
+        "n": 31
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.538,
+        "x": 0.0,
+        "c": 0.385,
+        "b": 0.0,
+        "r": 0.077,
+        "sizing_mean": 0.729,
+        "n": 78
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.485,
+        "c": 0.0,
+        "b": 0.515,
+        "r": 0.0,
+        "sizing_mean": 0.478,
+        "n": 305
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "none"
+      ],
+      "cell": {
+        "f": 0.007,
+        "x": 0.64,
+        "c": 0.0,
+        "b": 0.352,
+        "r": 0.0,
+        "sizing_mean": 0.487,
+        "n": 267
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "river",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.588,
+        "c": 0.0,
+        "b": 0.412,
+        "r": 0.0,
+        "sizing_mean": 0.474,
+        "n": 170
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.539,
+        "c": 0.0,
+        "b": 0.461,
+        "r": 0.0,
+        "sizing_mean": 0.522,
+        "n": 180
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "preflop",
+        "none"
+      ],
+      "cell": {
+        "f": 0.368,
+        "x": 0.095,
+        "c": 0.423,
+        "b": 0.037,
+        "r": 0.077,
+        "sizing_mean": 1.883,
+        "n": 789
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.731,
+        "x": 0.0,
+        "c": 0.231,
+        "b": 0.0,
+        "r": 0.038,
+        "sizing_mean": 0.579,
+        "n": 52
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "cbet"
+      ],
+      "cell": {
+        "f": 0.437,
+        "x": 0.0,
+        "c": 0.46,
+        "b": 0.0,
+        "r": 0.103,
+        "sizing_mean": 0.93,
+        "n": 87
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "flop",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.733,
+        "x": 0.0,
+        "c": 0.267,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 30
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.487,
+        "x": 0.0,
+        "c": 0.397,
+        "b": 0.0,
+        "r": 0.115,
+        "sizing_mean": 0.793,
+        "n": 78
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "none"
+      ],
+      "cell": {
+        "f": 0.0,
+        "x": 0.705,
+        "c": 0.0,
+        "b": 0.295,
+        "r": 0.0,
+        "sizing_mean": 0.591,
+        "n": 454
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "barrel"
+      ],
+      "cell": {
+        "f": 0.548,
+        "x": 0.0,
+        "c": 0.429,
+        "b": 0.0,
+        "r": 0.024,
+        "sizing_mean": 1.099,
+        "n": 42
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.583,
+        "x": 0.0,
+        "c": 0.333,
+        "b": 0.0,
+        "r": 0.083,
+        "sizing_mean": 1.036,
+        "n": 84
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "preflop",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.644,
+        "x": 0.0,
+        "c": 0.315,
+        "b": 0.0,
+        "r": 0.041,
+        "sizing_mean": 2.146,
+        "n": 73
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "preflop",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.61,
+        "x": 0.0,
+        "c": 0.342,
+        "b": 0.0,
+        "r": 0.048,
+        "sizing_mean": 1.798,
+        "n": 146
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.5,
+        "x": 0.0,
+        "c": 0.421,
+        "b": 0.0,
+        "r": 0.079,
+        "sizing_mean": 1.469,
+        "n": 38
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "cbet"
+      ],
+      "cell": {
+        "f": 0.416,
+        "x": 0.0,
+        "c": 0.531,
+        "b": 0.0,
+        "r": 0.053,
+        "sizing_mean": 0.883,
+        "n": 113
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "river",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.517,
+        "x": 0.0,
+        "c": 0.326,
+        "b": 0.0,
+        "r": 0.157,
+        "sizing_mean": 1.475,
+        "n": 89
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.412,
+        "x": 0.0,
+        "c": 0.588,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 17
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "flop",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.441,
+        "x": 0.0,
+        "c": 0.484,
+        "b": 0.0,
+        "r": 0.075,
+        "sizing_mean": 0.948,
+        "n": 93
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "turn",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.5,
+        "x": 0.0,
+        "c": 0.429,
+        "b": 0.0,
+        "r": 0.071,
+        "sizing_mean": 0.54,
+        "n": 28
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.462,
+        "x": 0.0,
+        "c": 0.538,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 13
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "donk"
+      ],
+      "cell": {
+        "f": 0.528,
+        "x": 0.0,
+        "c": 0.389,
+        "b": 0.0,
+        "r": 0.083,
+        "sizing_mean": 0.887,
+        "n": 36
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "bet"
+      ],
+      "cell": {
+        "f": 0.486,
+        "x": 0.0,
+        "c": 0.473,
+        "b": 0.0,
+        "r": 0.041,
+        "sizing_mean": 0.819,
+        "n": 74
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "turn",
+        "barrel"
+      ],
+      "cell": {
+        "f": 0.455,
+        "x": 0.0,
+        "c": 0.468,
+        "b": 0.0,
+        "r": 0.078,
+        "sizing_mean": 0.664,
+        "n": 77
+      }
+    },
+    {
+      "key": [
+        "PEZ",
+        "river",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.5,
+        "x": 0.0,
+        "c": 0.5,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 14
+      }
+    },
+    {
+      "key": [
+        "TIBURON",
+        "river",
+        "raise"
+      ],
+      "cell": {
+        "f": 0.8,
+        "x": 0.0,
+        "c": 0.2,
+        "b": 0.0,
+        "r": 0.0,
+        "n": 10
+      }
+    }
+  ]
+}

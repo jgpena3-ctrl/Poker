@@ -47,7 +47,7 @@ RAKE_RATE = 0.03
 RAKE_CAP_BB = 0.3
 RAKE_RATE_ALT = 0.05
 RAKE_CAP_BB_ALT = 2.5
-USE_NEW_RAKE = True
+USE_NEW_RAKE = False
 
 
 def _rake_params():
@@ -702,10 +702,16 @@ class LiveRecorder:
                 continue
             if pid != btn and state.get(f'{pid}_state') == 'inactivo':
                 bet = state.get(f'{pid}_bet')
+                stack = state.get(f'{pid}_stake')
                 blind_visible = (
                     self._near(bet, self._blind_sb, tol=0.05)
                     or self._near(bet, self._blind_bb, tol=0.05))
-                if not blind_visible:
+                # Un jugador que ya foldeo antes del primer pantallazo sigue
+                # teniendo stack visible en la mesa: se le asigna posicion para
+                # no perderlo (issue: recorder "se volaba" a esos jugadores).
+                # Solo se salta la silla si esta realmente vacia (sin stack ni
+                # ciega visible).
+                if stack is None and not blind_visible:
                     continue
             active.append(pid)
         n = len(SCREEN_SEATS)
@@ -1262,6 +1268,14 @@ class LiveRecorder:
         actions = []
         street_actions = self.hand['streets'][street].setdefault('actions', [])
         self._inferred_action_keys = set()
+        # Si un all-in ya cerro la apuesta en un frame anterior, no detectar
+        # nuevas acciones (evita inferir raises/checks espurios, p.ej. H_1378).
+        if self._allin_players:
+            _non_allin = [p for p in PLAYER_IDS
+                          if (self.last_state or {}).get(f'{p}_stake') is not None
+                          and p not in self._allin_players]
+            if len(_non_allin) <= 1:
+                return []
         self._ambiguous_action_keys = set()
         self._award_display_pids = set()
 
@@ -1300,8 +1314,13 @@ class LiveRecorder:
 
             # ---- All-in: el stake pasó de x a None (jugador activo, sin fold) ----
             allin_label = cur_st in ('apostar todo', 'all in', 'all-in', 'allin')
-            if (was_active and cur_stake is None and not dimmed
-                    and (allin_label
+            # Un jugador que ya foldeo (estado 'inactivo') pero conserva una
+            # apuesta visible y pierde su stack se fue all-in (no fold): el
+            # badge 'apostar todo' tapa el stack. Antes `not dimmed` lo
+            # descartaba y el recorder seguia infiriendo acciones ajenas.
+            if (was_active and cur_stake is None
+                    and not (strong_fold or seat_gone)
+                    and (allin_label or soft_fold
                          or (raw_cur_bet is not None and raw_cur_bet > 0))):
                 amt = round((prev_stake or 0) + prev_bet, 2)
                 if amt <= 0:
@@ -2127,7 +2146,91 @@ class LiveRecorder:
         frame final ya no los muestra activos pero el fold no se registró, se
         añade como inferido. No se marca como ambiguo: un fold que la mesa ya
         aplicó no es una duda que necesite revisión.
+
+        Caso adicional (H_1385): si la mano termina antes del river y hay
+        apuestas vivas en la calle que cierra, los jugadores que no hablaron en
+        esa calle foldearon (el ganador es el último raiser). Se registran como
+        fold inferido aunque la UI los siga mostrando activos.
         """
+        if self.hand is not None:
+            _street = self.hand.get('current_street') or 'preflop'
+            _actions = (self.hand.get('streets') or {}).get(_street, {}).get('actions') or []
+            _has_live_bet = any(a.get('action') in ('b', 'r') for a in _actions)
+            if _street != 'river' and _has_live_bet:
+                _acted = {a.get('pos') for a in _actions}
+                # último raiser = superviviente
+                _last_raiser = None
+                for a in _actions:
+                    if a.get('action') in ('b', 'r'):
+                        _last_raiser = a.get('pos')
+                _players = self.hand.get('players') or []
+                _pos_to_pid = {p.get('pos'): p.get('_id') for p in _players if p.get('pos')}
+                _survivor_pid = _pos_to_pid.get(_last_raiser)
+                _street_actions = self.hand['streets'][_street].setdefault('actions', [])
+                for p in _players:
+                    pid = p.get('_id')
+                    pos = p.get('pos')
+                    if not p.get('active') or not pos:
+                        continue
+                    if pid in self._allin_players:
+                        continue
+                    if pos in _acted:
+                        continue
+                    if pid == _survivor_pid:
+                        continue
+                    if any(a.get('pos') == pos and a.get('action') == 'f'
+                           for s in self.hand['streets'].values()
+                           for a in (s.get('actions') or [])):
+                        continue
+                    _street_actions.append({
+                        'pos': pos, 'action': 'f', 'amount': 0.0,
+                        'amount_type': 'observed', 'inferred': True})
+                    self._folded_positions.add(pos)
+                # ya completado; no seguir con la heurística de supervivientes
+                return
+        # Caso H_1391: si hay apuesta viva no igualada (uncalled > 0) en la
+        # calle que cierra, los jugadores que no hablaron foldearon. Se marca
+        # aunque la UI los siga mostrando activos.
+        if self.hand is not None:
+            _st = self.hand.get('current_street') or 'preflop'
+            _acts = (self.hand.get('streets') or {}).get(_st, {}).get('actions') or []
+            _has_live_bet = any(a.get('action') in ('b', 'r') for a in _acts)
+            if _has_live_bet:
+                _bets = [float(a.get('amount') or 0.0) for a in _acts if a.get('action') in ('b', 'r')]
+                if _bets:
+                    _maxb = max(_bets)
+                    _callers = sum(1 for b in _bets if abs(b - _maxb) < 0.005)
+                    _uncalled = _maxb if _callers == 1 else 0.0
+                    if _uncalled > 0:
+                        _acted = {a.get('pos') for a in _acts}
+                        _last_raiser = None
+                        for a in _acts:
+                            if a.get('action') in ('b', 'r'):
+                                _last_raiser = a.get('pos')
+                        _players = self.hand.get('players') or []
+                        _pos_to_pid = {p.get('pos'): p.get('_id') for p in _players if p.get('pos')}
+                        _survivor_pid = _pos_to_pid.get(_last_raiser)
+                        _street_actions = self.hand['streets'][_st].setdefault('actions', [])
+                        for p in _players:
+                            pid = p.get('_id')
+                            pos = p.get('pos')
+                            if not p.get('active') or not pos:
+                                continue
+                            if pid in self._allin_players:
+                                continue
+                            if pos in _acted:
+                                continue
+                            if pid == _survivor_pid:
+                                continue
+                            if any(a.get('pos') == pos and a.get('action') == 'f'
+                                   for s in self.hand['streets'].values()
+                                   for a in (s.get('actions') or [])):
+                                continue
+                            _street_actions.append({
+                                'pos': pos, 'action': 'f', 'amount': 0.0,
+                                'amount_type': 'observed', 'inferred': True})
+                            self._folded_positions.add(pos)
+                        return
         survivors = self._survivors(state)
         # Showdown: si al cerrar quedan dos o mas jugadores en la mesa, la
         # mano no se gano por fold. El juego atenua a los perdedores como si
@@ -2233,7 +2336,15 @@ class LiveRecorder:
                     pot_calculated_noninflated=noninflated,
                     fold_win=fold_win,
                     difference=round(abs(pot_read - calculated), 2))
-        self.hand['final_pot'] = round(calculated, 1)
+        # Lo leído (OCR) tiene prioridad sobre lo calculado desde stacks cuando
+        # la diferencia está dentro del rango de error: el cálculo acumula
+        # errores de redondeo. (issue: prioridad invertida)
+        if pot_read is not None and (abs(pot_read - calculated) <= tol
+                                    or (fold_win
+                                        and abs(pot_read - noninflated) <= tol)):
+            self.hand['final_pot'] = round(pot_read, 1)
+        else:
+            self.hand['final_pot'] = round(calculated, 1)
 
         if fold_win and len(live_players) == 1:
             # Victoria por fold: el ganador es el único superviviente. El

@@ -210,7 +210,7 @@ def _runout_count(n_known, n_opponents, n_dead=0):
     return math.comb(remaining, missing)
 
 
-def calculate_multiway_equity(
+def _calculate_multiway_equity_uncached(
         hero_hand: Sequence[str], board: Sequence[str],
         opponents: Sequence[OpponentRange], *, exact: bool = False,
         dead_cards: Sequence[str] = (),
@@ -369,11 +369,11 @@ def sample_next_public_board(
         exact: bool = False, max_exact_work: int = 100_000,
         samples: int = 1, seed: int = 7,
         max_proposals: Optional[int] = None) -> PublicBoardSamples:
-    """Sample or enumerate the next flop/turn public card under the joint deal.
+    """Sample or enumerate the next public board under the joint deal.
 
-    Private hands are jointly sampled from separate marginals conditioned on
-    legal blockers, then the public card is dealt uniformly from the remaining
-    deck. Preflop-to-flop is not part of this experimental scope.
+    Preflop deals a flop (three cards); flop/turn deal one card. Private hands
+    are jointly sampled from separate marginals conditioned on legal blockers,
+    then public cards are dealt uniformly from the remaining deck.
     """
     hero, board_ids, dead_ids, _eligible, _dead, ids_by, probs_by, _removed = \
         _prepare(hero_hand, board, opponents, dead_cards, dead_ranges)
@@ -383,9 +383,9 @@ def sample_next_public_board(
     if isinstance(max_exact_work, bool) or not isinstance(max_exact_work, int) \
             or max_exact_work < 1:
         raise MultiwayEquityError('max_exact_work debe ser entero positivo')
-    if len(board_ids) not in (3, 4):
-        raise MultiwayEquityError('board debe estar en flop o turn')
-    n_to_deal = 1
+    if len(board_ids) not in (0, 3, 4):
+        raise MultiwayEquityError('board debe estar preflop, flop o turn')
+    n_to_deal = 3 if len(board_ids) == 0 else 1
     all_known = set(hero) | set(board_ids) | set(dead_ids)
     n_remaining = 52 - len(all_known) - 2 * len(all_ranges)
     if n_remaining < n_to_deal:
@@ -505,3 +505,47 @@ def sample_next_public_card(
         proposals=sampled.proposals,
         rejected_blocker_deals=sampled.rejected_blocker_deals,
         seed=sampled.seed, model=sampled.model)
+
+
+# Cached entry point.
+def calculate_multiway_equity(*args, **kwargs):
+    from .equity_cache import EQUITY_CACHE_ENABLED, get_global_cache
+    if not EQUITY_CACHE_ENABLED:
+        return _calculate_multiway_equity_uncached(*args, **kwargs)
+    # Build cache key from a copy of kwargs + positional mapping.
+    # We need hero_hand, board, opponents, dead_cards, dead_ranges, etc.
+    # Reconstruct from args/kwargs.
+    hero_hand = args[0] if len(args) > 0 else kwargs.get('hero_hand')
+    board = args[1] if len(args) > 1 else kwargs.get('board')
+    opponents = args[2] if len(args) > 2 else kwargs.get('opponents')
+    dead_cards = kwargs.get('dead_cards', ())
+    dead_ranges = kwargs.get('dead_ranges', ())
+    dead_cards_complete = kwargs.get('dead_cards_complete', True)
+    # Validate range types BEFORE hashing them into the cache key. Building
+    # the key touches identity/weights/source, so an incompatible state (for
+    # example an OpponentRangeState) would otherwise raise AttributeError
+    # instead of the domain error callers use to abstain.
+    opponents = tuple(opponents) if opponents is not None else ()
+    dead_ranges = tuple(dead_ranges) if dead_ranges is not None else ()
+    if any(not isinstance(r, OpponentRange) for r in opponents):
+        raise MultiwayEquityError(
+            'cada rival debe tener su propio OpponentRange')
+    if any(not isinstance(r, OpponentRange) for r in dead_ranges):
+        raise MultiwayEquityError(
+            'cada blocker range debe ser OpponentRange')
+    model_limitations = kwargs.get('model_limitations', ())
+    exact = kwargs.get('exact', False)
+    samples = kwargs.get('samples', 10_000)
+    seed = kwargs.get('seed', 7)
+    max_exact_work = kwargs.get('max_exact_work', 100_000)
+    max_proposals = kwargs.get('max_proposals', None)
+    cache = get_global_cache()
+    key = cache._key(hero_hand, board, opponents, dead_cards, dead_ranges,
+                     dead_cards_complete, model_limitations, exact, samples,
+                     seed, max_exact_work, max_proposals)
+    cached = cache.get(key)
+    if cached is not None:
+        return cached
+    result = _calculate_multiway_equity_uncached(*args, **kwargs)
+    cache.put(key, result)
+    return result

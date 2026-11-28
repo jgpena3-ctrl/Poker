@@ -1,0 +1,1566 @@
+[
+  {
+    "hand_id": "H_1375",
+    "date": "2026-11-26T12:29:30.251199",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=1.00 calc=1.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1376",
+    "date": "2026-11-26T12:30:01.606076",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=4.80 calc=10.80"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=6"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1377",
+    "date": "2026-11-26T12:30:38.930569",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=7.60 calc=11.40"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=2"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1378",
+    "date": "2026-11-26T12:31:27.136056",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=25.40 calc=25.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=1"
+      ],
+      [
+        "apuesta_viva",
+        "calls_por_debajo=1"
+      ],
+      [
+        "apuesta_viva",
+        "call_corta:H_1378 preflop c 11.90 viva 12.00 falta 0.10 "
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1379",
+    "date": "2026-11-26T12:32:19.407652",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=2.50 calc=4.00"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1380",
+    "date": "2026-11-26T12:32:40.630802",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=6.50 calc=14.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1381",
+    "date": "2026-11-26T12:33:26.757737",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_calculated"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=11.90 calc=17.80"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=4"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1382",
+    "date": "2026-11-26T12:34:26.706040",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=8"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1383",
+    "date": "2026-11-26T12:35:53.769045",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:bet_read_vs_recorded"
+      ],
+      [
+        "recorder",
+        "inferred_actions=4"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1384",
+    "date": "2026-11-26T12:36:44.844357",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=10.00 calc=11.00"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=6"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1385",
+    "date": "2026-11-26T12:38:00.036722",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=2.50 calc=11.10"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=4"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1386",
+    "date": "2026-11-26T12:38:36.042736",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:bet_read_vs_recorded"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=2.50 calc=12.60"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=2"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1387",
+    "date": "2026-11-26T12:38:57.447125",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=12.10 calc=18.10"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=6"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1388",
+    "date": "2026-11-26T12:40:16.870707",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=5.20 calc=7.80"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=3"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1389",
+    "date": "2026-11-26T12:40:52.004298",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=1"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1390",
+    "date": "2026-11-26T12:42:45.039674",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=7.60 calc=15.20"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=3"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1391",
+    "date": "2026-11-26T12:43:37.829085",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_calculated"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=11.00 calc=8.30"
+      ],
+      [
+        "recorder",
+        "pot_resolution=ambiguous_read_mismatch"
+      ],
+      [
+        "recorder",
+        "inferred_actions=6"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1392",
+    "date": "2026-11-26T12:44:59.258453",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=7"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1393",
+    "date": "2026-11-26T12:46:08.132108",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=5.70 calc=11.40"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=3"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1394",
+    "date": "2026-11-26T12:47:00.906894",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=1.00 calc=1.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1395",
+    "date": "2026-11-26T12:47:18.252206",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=5.20 calc=9.10"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=5"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1396",
+    "date": "2026-11-26T12:51:23.618861",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "inferred_actions=1"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1397",
+    "date": "2026-11-26T12:51:53.114315",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=8"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1398",
+    "date": "2026-11-26T12:53:59.598882",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=2.50 calc=4.00"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1399",
+    "date": "2026-11-26T12:54:42.698865",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=5.00 calc=11.00"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1400",
+    "date": "2026-11-26T12:55:29.202946",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=1.00 calc=1.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1401",
+    "date": "2026-11-26T12:56:13.394171",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=7"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1402",
+    "date": "2026-11-26T12:57:11.682653",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=7"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1403",
+    "date": "2026-11-26T12:58:01.405516",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=3.00 calc=6.00"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1404",
+    "date": "2026-11-26T12:58:26.469962",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=2"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1405",
+    "date": "2026-11-26T13:00:25.065224",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=15.70 calc=37.90"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=9"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1406",
+    "date": "2026-11-26T13:01:48.123083",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "inferred_actions=5"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1407",
+    "date": "2026-11-26T13:02:33.053422",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_calculated"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=2.00 calc=4.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=ambiguous_read_mismatch"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1408",
+    "date": "2026-11-26T13:03:20.829494",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=5.00 calc=10.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1409",
+    "date": "2026-11-26T13:03:52.285564",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=2.50 calc=4.00"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1410",
+    "date": "2026-11-26T13:04:23.045610",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=1.00 calc=1.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1411",
+    "date": "2026-11-26T13:04:38.867042",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=1.00 calc=1.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1412",
+    "date": "2026-11-26T13:41:37.820460",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=4.30 calc=8.30"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=2"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1413",
+    "date": "2026-11-26T13:42:28.584003",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=2.40 calc=3.40"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=2"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1414",
+    "date": "2026-11-26T13:43:38.730566",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=7.40 calc=9.80"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=6"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1415",
+    "date": "2026-11-26T13:47:15.417719",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_calculated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=4"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1416",
+    "date": "2026-11-26T13:48:36.076605",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_calculated"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=10.00 calc=179.90"
+      ],
+      [
+        "recorder",
+        "pot_resolution=ambiguous_read_mismatch"
+      ],
+      [
+        "recorder",
+        "inferred_actions=5"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1417",
+    "date": "2026-11-26T13:51:21.242663",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=5"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1418",
+    "date": "2026-11-26T13:52:43.744282",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=2.90 calc=5.80"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=2"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1419",
+    "date": "2026-11-26T13:53:45.056149",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=8.50 calc=11.30"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=5"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1420",
+    "date": "2026-11-26T13:55:25.222682",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=9"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1421",
+    "date": "2026-11-26T13:57:22.949945",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_calculated"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=38.50 calc=7.80"
+      ],
+      [
+        "recorder",
+        "pot_resolution=ambiguous_read_mismatch"
+      ],
+      [
+        "recorder",
+        "inferred_actions=6"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1422",
+    "date": "2026-11-26T13:59:21.780757",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=2.40 calc=15.40"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=5"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1423",
+    "date": "2026-11-26T13:59:58.956645",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=5"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1424",
+    "date": "2026-11-26T14:01:00.117414",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=2.50 calc=4.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=2"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1425",
+    "date": "2026-11-26T14:01:29.127690",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=5.20 calc=9.10"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=5"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1426",
+    "date": "2026-11-26T14:02:34.848271",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_calculated"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=25.20 calc=15.70"
+      ],
+      [
+        "recorder",
+        "pot_resolution=ambiguous_read_mismatch"
+      ],
+      [
+        "recorder",
+        "inferred_actions=4"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1427",
+    "date": "2026-11-26T14:04:04.879479",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=6"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1428",
+    "date": "2026-11-26T14:05:54.159940",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "pot_resolution=calculated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=6"
+      ],
+      [
+        "apuesta_viva",
+        "calls_por_debajo=1"
+      ],
+      [
+        "apuesta_viva",
+        "call_corta:H_1428 turn c 105.20 viva 112.60 falta 7.40 "
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1429",
+    "date": "2026-11-26T14:08:12.892930",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=7.50 calc=30.00"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1430",
+    "date": "2026-11-26T14:09:23.960163",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=7.50 calc=29.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1431",
+    "date": "2026-11-26T14:10:00.645600",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=44.40 calc=44.50"
+      ],
+      [
+        "recorder",
+        "inferred_actions=3"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1432",
+    "date": "2026-11-26T14:14:19.350792",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:street_not_captured"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:bet_read_vs_recorded"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_calculated"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=3.50 calc=50.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=ambiguous_read_mismatch"
+      ],
+      [
+        "recorder",
+        "inferred_actions=1"
+      ],
+      [
+        "apuesta_viva",
+        "calls_por_debajo=1"
+      ],
+      [
+        "apuesta_viva",
+        "call_corta:H_1432 preflop c 106.50 viva 135.90 falta 29.40 "
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1433",
+    "date": "2026-11-26T14:15:36.559934",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=2.50 calc=26.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1434",
+    "date": "2026-11-26T14:16:09.255713",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:bet_read_vs_recorded"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=49.50 calc=127.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=3"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1435",
+    "date": "2026-11-26T14:17:10.103744",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=7"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1436",
+    "date": "2026-11-26T14:18:38.160496",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=7"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1437",
+    "date": "2026-11-26T14:19:36.332805",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_calculated"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=155.10 calc=10.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=ambiguous_read_mismatch"
+      ],
+      [
+        "recorder",
+        "inferred_actions=1"
+      ],
+      [
+        "apuesta_viva",
+        "calls_por_debajo=1"
+      ],
+      [
+        "apuesta_viva",
+        "call_corta:H_1437 preflop c 78.30 viva 124.60 falta 46.30 "
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1438",
+    "date": "2026-11-26T14:24:03.680128",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=2.40 calc=3.40"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=3"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1439",
+    "date": "2026-11-26T14:24:54.045650",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_calculated"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=2.90 calc=1.90"
+      ],
+      [
+        "recorder",
+        "pot_resolution=ambiguous_read_mismatch"
+      ],
+      [
+        "recorder",
+        "inferred_actions=4"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1440",
+    "date": "2026-11-26T14:26:36.425782",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=4.30 calc=6.40"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=2"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1441",
+    "date": "2026-11-26T14:27:09.841438",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=3.50 calc=27.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1442",
+    "date": "2026-11-26T14:27:43.830434",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=10"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1443",
+    "date": "2026-11-26T14:28:50.155464",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=1.00 calc=1.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1444",
+    "date": "2026-11-26T14:29:23.560712",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_calculated"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=28.60 calc=16.30"
+      ],
+      [
+        "recorder",
+        "pot_resolution=ambiguous_read_mismatch"
+      ],
+      [
+        "recorder",
+        "inferred_actions=6"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1445",
+    "date": "2026-11-26T14:31:50.653411",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_calculated"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=4.30 calc=5.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=ambiguous_read_mismatch"
+      ],
+      [
+        "recorder",
+        "inferred_actions=1"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1446",
+    "date": "2026-11-26T14:33:07.182079",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_calculated"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=0.00 calc=3.30"
+      ],
+      [
+        "recorder",
+        "pot_resolution=ambiguous_read_mismatch"
+      ],
+      [
+        "recorder",
+        "inferred_actions=2"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1447",
+    "date": "2026-11-26T14:34:24.780445",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=16.90 calc=16.80"
+      ],
+      [
+        "recorder",
+        "inferred_actions=7"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1448",
+    "date": "2026-11-26T14:35:39.424967",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=5.70 calc=11.40"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=1"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1449",
+    "date": "2026-11-26T14:37:37.687807",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=1.00 calc=1.50"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "grabacion",
+        "hero_sin_cartas"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1450",
+    "date": "2026-11-26T14:38:20.394062",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=7"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1451",
+    "date": "2026-11-26T14:40:01.294710",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=10.80 calc=10.60"
+      ],
+      [
+        "recorder",
+        "inferred_actions=8"
+      ],
+      [
+        "apuesta_viva",
+        "calls_por_debajo=1"
+      ],
+      [
+        "apuesta_viva",
+        "call_corta:H_1451 river c 2.70 viva 2.80 falta 0.10 "
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1452",
+    "date": "2026-11-26T14:40:54.475597",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=7"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1453",
+    "date": "2026-11-26T14:42:57.277639",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=3.80 calc=7.60"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=6"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1454",
+    "date": "2026-11-26T14:43:58.797745",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=5"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1455",
+    "date": "2026-11-26T14:46:01.264140",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=6.20 calc=12.40"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=2"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1456",
+    "date": "2026-11-26T14:47:42.571548",
+    "problems": [
+      [
+        "recorder",
+        "pot_mismatch:read=10.20 calc=18.40"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=4"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1457",
+    "date": "2026-11-26T14:48:56.268225",
+    "problems": [
+      [
+        "recorder",
+        "inferred_actions=4"
+      ]
+    ]
+  },
+  {
+    "hand_id": "H_1458",
+    "date": "2026-11-26T14:51:14.817363",
+    "problems": [
+      [
+        "recorder",
+        "ambiguous=true"
+      ],
+      [
+        "recorder",
+        "ambiguity:pot_read_vs_contributions"
+      ],
+      [
+        "recorder",
+        "pot_mismatch:read=7.10 calc=10.70"
+      ],
+      [
+        "recorder",
+        "pot_resolution=read_noninflated_to_inflated"
+      ],
+      [
+        "recorder",
+        "inferred_actions=4"
+      ]
+    ]
+  }
+]

@@ -612,7 +612,8 @@ def _sample_preflop_action(ev, seed=None):
 
 
 def _format_preflop(hero, hero_pos, label_spot, pot, to_call, ev, action,
-                    perfil_label):
+                    perfil_label, raise_type=None, raise_to=None,
+                    hero_bet=0.0):
     rule = '=' * max(len(f'{hero} | preflop | {hero_pos}'), 30)
     lines = [
         rule,
@@ -623,6 +624,12 @@ def _format_preflop(hero, hero_pos, label_spot, pot, to_call, ev, action,
     for name in ('subir', 'igualar', 'retirar', 'pasar'):
         if name in ev:
             lines.append(f'  {name:8s} {ev[name]:6.1%}')
+    if (action == 'subir' and raise_type is not None
+            and raise_to is not None):
+        additional = max(0.0, float(raise_to) - float(hero_bet or 0.0))
+        lines.append(f'  {raise_type} a {raise_to:.1f} BB')
+        lines.append(f'  Aportación adicional: {additional:.1f} BB.')
+        lines.append(f'  Tamaño total: {raise_to:.1f} BB.')
     lines += [f'-> Mejor accion: {action}', rule]
     return '\n'.join(lines)
 
@@ -706,6 +713,12 @@ class Asistente:
         # Abstención preflop explícita (cobertura ausente/no resoluble). No es
         # una recomendación y no se convierte en fold en ningún consumidor.
         self.last_preflop_abstention = None
+        # Diagnóstico en memoria (sin persistencia): cuenta abstenciones por
+        # nodo, motivo, posición, calle, facing y categoría. No altera la
+        # decisión ni se escribe en data/.
+        self.abstention_diagnostics = {}
+        self._diag_context = {}
+        self._abstention_recorded = False
         self._last_reco_log = None
         self.last_state = None
         self.last_img = None
@@ -1160,6 +1173,145 @@ class Asistente:
                 contenders.append(pid)
         return contenders
 
+    # Categorías diagnósticas de abstención. El prefijo del motivo decide la
+    # categoría; no se infiere de la acción ni cambia el flujo de decisión.
+    _ABSTENTION_CATEGORY_RULES = (
+        ('strategic', (
+            'preflop_distribution_incomplete',
+            'preflop_distribution_unavailable',
+        )),
+        ('coverage', (
+            'preflop_coverage_unusable',
+            'postflop_range_incomplete',
+            'initial_range_unresolved_or_uncovered',
+            'initial_range_empty_after_blockers',
+            'multiway_no_soportado',
+            'postflop_action_without_supported_likelihood',
+            'zero_likelihood_without_action_observations',
+            'postflop_likelihood_provenance_unavailable',
+        )),
+        ('integrity', (
+            'preflop_sequence_unresolved',
+            'invalid_hero_cards',
+            'sin héroes activos con cartas',
+            'sin rival activo',
+            'el héroe ya se retiró',
+            'faltan cartas del héroe',
+            'sin candidatos',
+            'no es el turno del héroe',
+            'error:',
+        )),
+    )
+
+    @classmethod
+    def _abstention_category(cls, reason):
+        text = str(reason or '')
+        if text.startswith('preflop_distribution_unavailable:'):
+            return ('strategic' if 'not_covered_by_policy' in text
+                    else 'coverage')
+        if text.startswith('preflop_distribution_incomplete:'):
+            if any(marker in text for marker in (
+                    'non_binary_value', 'missing_call_limp_fold_split')):
+                return 'strategic'
+            return 'integrity'
+        for category, prefixes in cls._ABSTENTION_CATEGORY_RULES:
+            if any(text.startswith(prefix) for prefix in prefixes):
+                return category
+        return 'unknown'
+
+    def _record_abstention(self, node, reason, *, hero_pos=None,
+                           street=None, facing=None, category=None):
+        """Incrementa el contador diagnóstico en memoria (no persiste).
+
+        La clave incluye el nodo, el motivo completo, la posición del héroe,
+        la calle, el facing y la categoría para que la distribución no mezcle
+        abstenciones estratégicas, de cobertura y de integridad operativa.
+        """
+        if category is None:
+            category = self._abstention_category(reason)
+        node_key = ('preflop' if node == 'preflop' else
+                    'postflop' if node == 'postflop' else
+                    str(node or 'unknown'))
+        key = (node_key, str(reason or 'unknown'), str(hero_pos or ''),
+               str(street or ''), str(facing or ''), category)
+        diag = getattr(self, 'abstention_diagnostics', None)
+        if diag is None:
+            diag = {}
+            self.abstention_diagnostics = diag
+        diag[key] = diag.get(key, 0) + 1
+        self._abstention_recorded = True
+        return key
+
+    def _record_state_abstention(self, state, reason, hero_pid=None):
+        """Registra una abstención de estado sin crear recomendación."""
+        board = _board_codes(state) or self._board_fallback()
+        street = _street_of(len(board))
+        hero_pos = None
+        if hero_pid is not None:
+            try:
+                hero_pos = self._pos_of(hero_pid, state)
+            except Exception:
+                hero_pos = None
+        return self._record_abstention(
+            'preflop' if street == 'preflop' else 'postflop', reason,
+            hero_pos=hero_pos, street=street, facing=None)
+
+    def abstention_summary(self):
+        """Distribución legible del contador diagnóstico en memoria."""
+        diag = getattr(self, 'abstention_diagnostics', {}) or {}
+        rows = []
+        for key, count in diag.items():
+            node, reason, hero_pos, street, facing, category = key
+            rows.append({
+                'node': node, 'reason': reason, 'hero_pos': hero_pos,
+                'street': street, 'facing': facing,
+                'category': category, 'count': int(count),
+            })
+        rows.sort(key=lambda r: (r['node'], r['category'], r['reason'],
+                                 r['hero_pos'], r['street'], r['facing']))
+        by_category = {}
+        by_node = {}
+        by_reason = {}
+        for row in rows:
+            count = row['count']
+            by_category[row['category']] = (
+                by_category.get(row['category'], 0) + count)
+            by_node[row['node']] = by_node.get(row['node'], 0) + count
+            by_reason[row['reason']] = (
+                by_reason.get(row['reason'], 0) + count)
+        return {
+            'total': sum(row['count'] for row in rows),
+            'by_category': by_category,
+            'by_node': by_node,
+            'by_reason': by_reason,
+            'rows': rows,
+        }
+
+    @staticmethod
+    def _preflop_facing_label(plan):
+        if plan is None:
+            return None
+        if plan.raises_before <= 0:
+            return 'limp' if plan.limps_before else 'none'
+        return {1: 'open', 2: '3bet', 3: '4bet', 4: '5bet'}.get(
+            plan.raises_before, '%d-raises' % plan.raises_before)
+
+    def _postflop_facing_label(self, state, street, to_call):
+        if not to_call or to_call <= 1e-9:
+            return 'none'
+        hand = getattr(getattr(self, 'rec', None), 'hand', None) or {}
+        actions = (((hand.get('streets') or {}).get(street) or {})
+                   .get('actions') or [])
+        for action in reversed(actions):
+            kind = action.get('action')
+            if kind == 'r':
+                return 'raise'
+            if kind == 'b':
+                return 'bet'
+            if kind in ('c', 'x', 'f'):
+                break
+        return 'bet_or_raise'
+
     def _abstain_postflop(self, reason, *, details=None):
         """Abstención que no produce EV, acción ni callback estratégico."""
         self.last_reco_reason = reason
@@ -1167,6 +1319,10 @@ class Asistente:
             'status': 'no_recommendation', 'reason': reason,
             'details': details or {},
         }
+        ctx = getattr(self, '_diag_context', {}) or {}
+        self._record_abstention(
+            'postflop', reason, hero_pos=ctx.get('hero_pos'),
+            street=ctx.get('street'), facing=ctx.get('facing'))
         return None
 
     def _initial_range_for_villain(self, profile, villain_pos, player_id=None):
@@ -1828,6 +1984,10 @@ class Asistente:
             'plan': plan.as_dict() if plan is not None else None,
             'coverage': list(coverage or ()),
         }
+        ctx = getattr(self, '_diag_context', {}) or {}
+        self._record_abstention(
+            'preflop', reason, hero_pos=ctx.get('hero_pos'),
+            street=ctx.get('street', 'preflop'), facing=ctx.get('facing'))
         return None
 
     def _recom_preflop(self, state, hero, hero_pos, hero_bet, pot, to_call,
@@ -1855,6 +2015,11 @@ class Asistente:
         if self.rec.hand is not None:
             actions = (self.rec.hand.get('streets', {}).get('preflop', {})
                        or {}).get('actions', [])
+        # Contexto diagnóstico de la abstención. No interviene en la decisión.
+        self._diag_context = {
+            'node': 'preflop', 'hero_pos': hero_pos, 'street': 'preflop',
+            'facing': None,
+        }
         # Contrato en sombra: compara el estado que van a leer las tablas con
         # la lectura contextual. No se usa para elegir tabla ni acción.
         self._preflop_shadow_hero(actions, hero_pos)
@@ -1867,8 +2032,14 @@ class Asistente:
         context = (preflop_steps[-1].after if preflop_steps
                    else final_context(actions))
         plan = plan_from_context(context)
+        self._diag_context['facing'] = self._preflop_facing_label(plan)
         hand_idx = _combo_index(hero)
         if hand_idx is None:
+            self.last_reco_reason = 'invalid_hero_cards'
+            self._record_abstention(
+                'preflop', self.last_reco_reason,
+                hero_pos=hero_pos, street='preflop',
+                facing=self._diag_context.get('facing'))
             return None
         if plan.status != 'resolved':
             return self._abstain_preflop(
@@ -1883,15 +2054,64 @@ class Asistente:
                 'preflop_distribution_unavailable:'
                 'response_after_squeeze', plan=plan)
 
-        # Con un raise y caller(es) previos el nodo es squeeze/over-call, no
-        # un 3-bet heads-up ordinario. Aunque hay tablas SQUEEZE/Over_Call,
-        # este camino no tiene una distribución completa por la combinación
-        # de caller(es) ni un split de raise/call/fold: abstenerse evita usar
-        # 3B/Call_OR como si describieran ese nodo.
+        # Nodo squeeze/over-call: hay apertura y caller(es) previos.
+        # Politica restringida SQ_OC: solo BB (ambas tablas) y SB (solo SQUEEZE).
         if plan.raises_before == 1 and plan.callers_before > 0:
-            return self._abstain_preflop(
-                'preflop_distribution_unavailable:'
-                'squeeze_or_overcall_node', plan=plan)
+            callers = []
+            raise_seen = False
+            for x in actions:
+                act = x.get('action')
+                pos = x.get('pos')
+                amt = float(x.get('amount') or 0.0)
+                if pos == hero_pos:
+                    continue
+                if act in ('b', 'r') and amt > 1.0 + 1e-9:
+                    raise_seen = True
+                elif act == 'c' and raise_seen and pos not in callers:
+                    callers.append(pos)
+            if hero_pos == 'BB':
+                vs_key = '%s+BTN' % plan.vs_pos
+                exact = (len(callers) == 1 and callers[0] == 'BTN')
+                tag = ('[SQ_OC_RESTRICTED]' if exact else '[SQ_OC_PROXY_CALLER]')
+                f_sq = _pf_freq('SQUEEZE', hero_pos, vs_key, hand_idx)
+                f_oc = _pf_freq('Over_Call', hero_pos, vs_key, hand_idx)
+                if f_sq is None or f_oc is None:
+                    return self._abstain_preflop(
+                        'preflop_distribution_unavailable:'
+                        'squeeze_or_overcall_node', plan=plan)
+                if f_sq >= 1.0:
+                    ev = {'subir': 1.0}
+                    label_spot = ('vs squeeze (%s): squeeze 100%% %s'
+                                  % (plan.vs_pos, tag))
+                elif f_oc >= 1.0:
+                    ev = {'igualar': 1.0}
+                    label_spot = ('vs squeeze (%s): over-call 100%% %s'
+                                  % (plan.vs_pos, tag))
+                else:
+                    ev = {'retirar': 1.0}
+                    label_spot = ('vs squeeze (%s): fold 100%% %s'
+                                  % (plan.vs_pos, tag))
+            elif hero_pos == 'SB':
+                vs_key = '%s+BTN' % plan.vs_pos
+                exact = (len(callers) == 1 and callers[0] == 'BTN')
+                tag = ('[SQ_OC_RESTRICTED]' if exact else '[SQ_OC_PROXY_CALLER]')
+                f_sq = _pf_freq('SQUEEZE', hero_pos, vs_key, hand_idx)
+                if f_sq is None:
+                    return self._abstain_preflop(
+                        'preflop_distribution_unavailable:'
+                        'squeeze_or_overcall_node', plan=plan)
+                if f_sq >= 1.0:
+                    ev = {'subir': 1.0}
+                    label_spot = ('vs squeeze (%s): squeeze 100%% %s'
+                                  % (plan.vs_pos, tag))
+                else:
+                    ev = {'retirar': 1.0}
+                    label_spot = ('vs squeeze (%s): fold 100%% %s'
+                                  % (plan.vs_pos, tag))
+            else:
+                return self._abstain_preflop(
+                    'preflop_distribution_unavailable:'
+                    'squeeze_or_overcall_node', plan=plan)
 
         # BB sin apuesta: la tabla OR_BB no existe por contrato
         # (`intentional_check_option`). No es un fold: la única acción
@@ -1903,7 +2123,9 @@ class Asistente:
             and to_call <= 0
         )
         queries = [(q, hero_pos, plan.vs_pos)
-                   for q in (plan.table_raise, plan.table_call) if q]
+                   for q in ([plan.table_raise] if plan.raises_before == 1
+                             else [plan.table_raise, plan.table_call])
+                   if q]
         source_context = {
             'sequence_status': ('valid' if plan.context.state_valid
                                 else 'incomplete'),
@@ -1967,24 +2189,39 @@ class Asistente:
                     return self._abstain_preflop(
                         'preflop_coverage_unusable:ROL_%s' % hero_pos,
                         plan=plan, coverage=coverage)
+                # Politica restringida ROL_FOLD: no se recomienda overlimp ni
+                # completar SB. La tabla ROL es binaria (0/1).
                 if hero_pos == 'BB':
-                    # ROL representa el raise over limpers, no la frecuencia
-                    # de pasar. En BB, la masa restante es la opción de check.
-                    ev = {'pasar': max(0.0, 1.0 - f_rol), 'subir': f_rol}
-                    label_spot = ('vs limp (BB: subir %.0f%% / pasar %.0f%%)'
-                                  % (100 * f_rol, 100 * (1.0 - f_rol)))
-                else:
-                    # ROL solo respalda la frecuencia de subir. Sin una tabla
-                    # Call_Limp/fold no se puede repartir el residuo entre
-                    # over-limp y fold; solo p=1 define una distribución
-                    # completa. Para el resto, abstenerse explícitamente.
-                    if f_rol < 1.0:
+                    if f_rol >= 1.0:
+                        ev = {'subir': 1.0}
+                        label_spot = 'vs limp (BB: ROL 100% [ROL_FOLD])'
+                    else:
+                        if to_call and to_call > 1e-9:
+                            return self._abstain_preflop(
+                                'preflop_distribution_incomplete:'
+                                'ROL_BB_check_not_legal_to_call=%.3f' % to_call,
+                                plan=plan, coverage=coverage)
+                        ev = {'pasar': 1.0}
+                        label_spot = 'vs limp (BB: check 100% [ROL_FOLD])'
+                elif hero_pos in ('MP', 'CO', 'BTN', 'SB'):
+                    if f_rol >= 1.0:
+                        ev = {'subir': 1.0}
+                        label_spot = ('vs limp (%s: ROL 100%% [ROL_FOLD])'
+                                      % hero_pos)
+                    elif f_rol <= 0.0:
+                        ev = {'retirar': 1.0}
+                        label_spot = ('vs limp (%s: fold 100%% [ROL_FOLD])'
+                                      % hero_pos)
+                    else:
                         return self._abstain_preflop(
                             'preflop_distribution_incomplete:'
-                            'ROL_%s_missing_call_limp_fold_split' % hero_pos,
+                            'ROL_%s_non_binary_value=%.3f' % (hero_pos, f_rol),
                             plan=plan, coverage=coverage)
-                    ev = {'subir': 1.0}
-                    label_spot = 'vs limp (raise over limpers 100%)'
+                else:
+                    return self._abstain_preflop(
+                        'preflop_distribution_unavailable:'
+                        'ROL_%s_not_covered_by_policy' % hero_pos,
+                        plan=plan, coverage=coverage)
             else:
                 f_open = _pf_freq('OR', hero_pos, '', hand_idx)
                 if f_open is None:
@@ -1996,14 +2233,25 @@ class Asistente:
                 label_spot = 'apertura (sin raise previo)'
         elif plan.raises_before == 1:
             f_r = _pf_freq('3B', hero_pos, plan.vs_pos, hand_idx)
-            f_c = _pf_freq('Call_OR', hero_pos, plan.vs_pos, hand_idx)
-            if f_r is None or f_c is None:
+            if f_r is None:
                 return self._abstain_preflop(
-                    'preflop_coverage_unusable:3B/Call_OR_%s_vs_%s'
+                    'preflop_coverage_unusable:3B_%s_vs_%s'
                     % (hero_pos, plan.vs_pos), plan=plan, coverage=coverage)
-            ev = _pf_evs(f_r, f_c)
-            label_spot = 'vs apertura %s (%.1f)' % (
-                plan.vs_pos, plan.vs_amount)
+            # Politica restringida 3B_FOLD: se decide solo entre 3-bet y Fold.
+            # Call_OR se ignora en esta etapa aunque exista tabla.
+            if f_r >= 1.0:
+                ev = {'subir': 1.0}
+                label_spot = ('vs apertura %s (%.1f): 3-bet 100%% [3B_FOLD]'
+                              % (plan.vs_pos, plan.vs_amount))
+            elif f_r <= 0.0:
+                ev = {'retirar': 1.0}
+                label_spot = ('vs apertura %s (%.1f): fold 100%% [3B_FOLD]'
+                              % (plan.vs_pos, plan.vs_amount))
+            else:
+                return self._abstain_preflop(
+                    'preflop_distribution_incomplete:'
+                    '3B_%s_non_binary_value=%.3f' % (hero_pos, f_r),
+                    plan=plan, coverage=coverage)
         elif plan.raises_before == 2:
             f_r = _pf_freq('4B', hero_pos, plan.vs_pos, hand_idx)
             f_c = _pf_freq('Call_3B', hero_pos, plan.vs_pos, hand_idx)
@@ -2038,6 +2286,45 @@ class Asistente:
                 'preflop_sequence_unresolved:unsupported_%d_raises'
                 % plan.raises_before, plan=plan, coverage=coverage)
 
+        # Tipo y tamaño de la subida, cuando la matriz respalda una subida.
+        # El tamaño se deriva de la legalidad mecánica (subida mínima legal y
+        # stack efectivo), no de una estrategia de sizing inexistente: si no
+        # hay evidencia de sizing se abstiene de inventar un número.
+        _raise_type_map = {
+            'OR': 'OR (Open Raise)',
+            'ROL': 'ROL (Raise Over Limpers)',
+            '3B': '3-bet',
+            '4B': '4-bet',
+            '5B': '5-bet',
+        }
+        raise_code = plan.table_raise
+        raise_type = _raise_type_map.get(raise_code) if raise_code else None
+        raise_to = None
+        if raise_type is not None:
+            ctx = plan.context
+            bb = float(getattr(ctx, 'bb', 1.0) or 1.0)
+            aggressors = list(getattr(ctx, 'aggressor_amounts', ()) or ())
+            if aggressors:
+                current = float(aggressors[-1])
+                prev = float(aggressors[-2]) if len(aggressors) >= 2 else bb
+                increment = max(current - prev, bb)
+                min_raise_to = current + increment
+            else:
+                current = float(getattr(ctx, 'current_level', bb) or bb)
+                min_raise_to = current + bb
+            eff = effective_stack
+            if eff is None:
+                eff = float('inf')
+            if min_raise_to > eff + 1e-9:
+                if eff > (to_call or 0.0) + 1e-9:
+                    raise_to = round(float(eff), 1)
+                else:
+                    raise_to = None
+            else:
+                raise_to = round(float(min_raise_to), 1)
+            if raise_to is not None and raise_to <= (to_call or 0.0) + 1e-9:
+                raise_to = None
+
         # Sorteo ponderado por las frecuencias de la matriz (incluye el fold
         # implícito del residuo): la recomendación sigue la distribución del
         # spot, no el argmax seco. La semilla se registra para poder repetir
@@ -2062,11 +2349,15 @@ class Asistente:
         evs.candidate_actions = sampling['candidates'] or ['retirar']
         evs.preflop_sampling = sampling
         evs.preflop_table_audit = table_audit
+        evs.preflop_raise_type = raise_type
+        evs.preflop_raise_to = raise_to
         profile_display = ('prior general (sin match histórico)'
                            if perfil == UNKNOWN_PROFILE else perfil)
         label = f'{profile_display} {name}'
         text = _format_preflop(' '.join(hero), hero_pos, label_spot, pot,
-                               to_call, ev, action, label)
+                               to_call, ev, action, label,
+                               raise_type=raise_type, raise_to=raise_to,
+                               hero_bet=hero_bet)
         sit = Situation(hero_codes=tuple(hero), board_codes=(),
                         street='preflop', position=hero_pos)
         n_players = sum(1 for pid in PLAYER_IDS
@@ -2132,9 +2423,12 @@ class Asistente:
         """
         self.last_reco_reason = None
         self.last_reco_abstention = None
+        self._abstention_recorded = False
         heroes = self._heroes_conocidos(state)
         if not heroes:
             self.last_reco_reason = 'sin héroes activos con cartas'
+            self._record_state_abstention(
+                state, self.last_reco_reason, hero_pid=None)
             return []
         board = _board_codes(state) or self._board_fallback()
         known_pids = [pid for pid, _cards in heroes]
@@ -2159,6 +2453,8 @@ class Asistente:
                 out.append((hero_pid, evs))
         if not out and self.last_reco_reason is None:
             self.last_reco_reason = 'sin rival activo'
+            self._record_state_abstention(
+                state, self.last_reco_reason, hero_pid=None)
         return out
 
     def _recomendacion_para(self, state, hero_pid, hero, board, villain,
@@ -2186,6 +2482,13 @@ class Asistente:
         effective_stack = min(stack, villain_stack)
         street = _street_of(len(board))
         hero_pos = self._pos_of(hero_pid, state) or ''
+        if street != 'preflop':
+            # Contexto diagnóstico de abstención postflop (no decide nada).
+            self._diag_context = {
+                'node': 'postflop', 'hero_pos': hero_pos, 'street': street,
+                'facing': self._postflop_facing_label(
+                    state, street, to_call),
+            }
         if verbose is None:
             verbose = self.verbose
         name = self._villain_name(villain)
@@ -2701,15 +3004,20 @@ class Asistente:
         self.last_reco_reason = None
         self.last_reco_abstention = None
         self.last_preflop_abstention = None
+        self._abstention_recorded = False
         hero_pid = self._hero_pid()
         if self._hero_folded(state, hero_pid):
             self.last_reco_reason = 'el héroe ya se retiró'
+            self._record_state_abstention(
+                state, self.last_reco_reason, hero_pid=hero_pid)
             return None
         hero = self._hero_cards_fallback()
         if len(hero) < 2:
             hero = self._hero_cards_of(state)
         if len(hero) < 2:
             self.last_reco_reason = 'faltan cartas del héroe'
+            self._record_state_abstention(
+                state, self.last_reco_reason, hero_pid=hero_pid)
             return None
         board = _board_codes(state)
         if not board:
@@ -2719,6 +3027,8 @@ class Asistente:
                                     known_pids=conocidos)
         if villanos is None:
             self.last_reco_reason = 'sin rival activo'
+            self._record_state_abstention(
+                state, self.last_reco_reason, hero_pid=hero_pid)
             return None
         others = self._otros_heroes(state, hero_pid, board)
         return self._recomendacion_para(
@@ -2808,6 +3118,10 @@ force_reco=True    → ignora el dedupe (un clic manual = una reconsulta).
                             self.last_reco_key = None
                             if self.last_reco_reason is None:
                                 self.last_reco_reason = self._no_reco_reason(state)
+                            if not getattr(self, '_abstention_recorded', False):
+                                self._record_state_abstention(
+                                    state, self.last_reco_reason,
+                                    hero_pid=self._hero_pid())
                             msg = ('  [rec] sin recomendación: '
                                    + self.last_reco_reason)
                             # No repetir el mismo aviso en cada frame.
@@ -2817,6 +3131,9 @@ force_reco=True    → ignora el dedupe (un clic manual = una reconsulta).
                     except Exception as e:
                         self.last_reco_key = None
                         self.last_reco_reason = f'error: {e}'
+                        self._record_state_abstention(
+                            state, self.last_reco_reason,
+                            hero_pid=self._hero_pid())
                         log(f'  [rec] error: {e}')
             else:
                 self.last_reco_key = None   # hero ya actuó: nueva vez
@@ -2829,6 +3146,8 @@ force_reco=True    → ignora el dedupe (un clic manual = una reconsulta).
             return res
         except Exception as e:
             self.last_reco_reason = f'error: {e}'
+            self._record_state_abstention(
+                state, self.last_reco_reason, hero_pid=self._hero_pid())
             log(f'  [capture] error: {e}')
             return None
 

@@ -30,7 +30,7 @@ from .pot_layers import PotLayerError, build_pot_layers
 TREE_CONTRACT = 'mw_sequential_response_tree_v1'
 _ACTIONS = ('fold', 'check', 'call', 'bet', 'raise', 'all_in')
 _POSTFLOP_POSITIONS = ('SB', 'BB', 'UTG', 'MP', 'CO', 'BTN')
-_STREET_SUCCESSOR = {'flop': 'turn', 'turn': 'river'}
+_STREET_SUCCESSOR = {'preflop': 'flop', 'flop': 'turn', 'turn': 'river'}
 
 
 class ResponseTreeError(ValueError):
@@ -94,7 +94,8 @@ class ResponseOutcome:
                 or not isinstance(self.denominator, int) or self.denominator < 0):
             raise ResponseTreeError('denominator inválido')
         if self.coverage not in ('exact', 'alias', 'prior_only', 'unknown',
-                                 'incomplete'):
+                                 'incomplete', 'impossible',
+                                 'not_applicable'):
             raise ResponseTreeError('coverage de respuesta inválida')
         if self.uncertainty not in ('quantified', 'not_quantified'):
             raise ResponseTreeError('uncertainty inválida')
@@ -140,7 +141,8 @@ class ResponseDistribution:
         if self.source_kind not in ('empirical', 'prior', 'synthetic'):
             raise ResponseTreeError('source_kind inválido')
         if self.coverage not in ('exact', 'alias', 'prior_only', 'unknown',
-                                 'incomplete'):
+                                 'incomplete', 'impossible',
+                                 'not_applicable'):
             raise ResponseTreeError('coverage inválida')
         if len({outcome.spec for outcome in self.outcomes}) != len(self.outcomes):
             raise ResponseTreeError('ActionSpec duplicada en la distribución')
@@ -1028,7 +1030,7 @@ class _Solver:
                                 self.data.hero_future_sizes)
 
     def _advance_street(self, game, depth):
-        if game.street not in ('flop', 'turn'):
+        if game.street not in ('preflop', 'flop', 'turn'):
             value, provisional, reason, error_bound = _terminal_value(
                 game, self.data, self.limits)
             return _Value(value, provisional, reason,
@@ -1166,13 +1168,9 @@ class _Solver:
             active_with_stack = sum(
                 status == 'active' and game.stacks[player] > 0
                 for player, status in game.statuses.items())
-            if (game.street in ('flop', 'turn')
+            if (game.street in ('preflop', 'flop', 'turn')
                     and active_with_stack >= 2):
                 return self._advance_street(game, depth)
-            if game.street == 'preflop' and active_with_stack >= 2:
-                return _Value(None, False,
-                              'preflop_to_flop_transition_not_implemented',
-                              0, 0.0)
             value, provisional, reason, error_bound = _terminal_value(
                 game, self.data, self.limits)
             return _Value(value, provisional, reason, 1 if value is not None else 0,

@@ -263,6 +263,31 @@ def test_postflop_replay_persists_available_range_equity_candidates_and_evs(
         def prob_vec(self, *args, **kwargs):
             return np.ones(1326, dtype=np.float32)
 
+        def evidence_for_vector(self, perfil, street, facing, board, action):
+            # Fixture sintético: declara soporte por bucket con el mismo
+            # contrato que PostflopRangeModel.evidence_for_vector. No simula
+            # una abstención real ni evita la validación de procedencia.
+            buckets = [{
+                'contract': 'postflop_bucket_evidence_v1',
+                'bucket': b,
+                'observation_count': 1,
+                'action_observation_count': 1,
+                'estimate': 1.0,
+                'model_prior_source': 'fixture_synthetic',
+                'prior_evidence': {
+                    'distribution_available': True,
+                    'source': 'granular',
+                    'support_observations': 1,
+                },
+            } for b in range(5)]
+            return {
+                'contract': 'postflop_vector_evidence_v1',
+                'profile': perfil, 'street': street, 'facing': facing,
+                'action': action, 'board': [str(c) for c in board],
+                'buckets': buckets,
+                'bucket_ids_present_on_board': list(range(5)),
+            }
+
     rec = LiveRecorder()
     rec.hand = {
         'hand_id': 'H_POSTFLOP_REPLAY', 'current_street': 'flop',

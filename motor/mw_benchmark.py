@@ -29,6 +29,7 @@ from .mw_response_tree import (
     ResponseDistribution, ResponseOutcome, evaluate_mw_action_tree,
 )
 from .mw_state import interpret_mw_state
+from .equity_cache import get_global_cache
 
 
 RIVER = ('2c', '3d', '4h', '5s', '9c')
@@ -196,6 +197,8 @@ def run_benchmark(*, repeats: int = 20,
         tree_samples, ev_samples, total_samples = [], [], []
         tree_status, tree_nodes = None, None
         for _ in range(repeats):
+            from .equity_cache import clear_cache
+            clear_cache()
             elapsed, state = _timed(lambda: interpret_mw_state(fixture.raw))
             state_samples.append(elapsed)
 
@@ -221,6 +224,10 @@ def run_benchmark(*, repeats: int = 20,
             elapsed, _ = _timed(lambda: calculate_mw_ev(ev_input))
             ev_samples.append(elapsed)
 
+            # End-to-end: fresh state, fresh cache, full tree.
+            from .equity_cache import clear_cache as _cc
+            _cc()
+
             def full_pipeline():
                 fresh_state = interpret_mw_state(fixture.raw)
                 fresh_data = _tree_input(fresh_state, fixture.pending)
@@ -239,6 +246,7 @@ def run_benchmark(*, repeats: int = 20,
             'total': summarize(total_samples),
             'meta': {
                 'tree_status': tree_status, 'tree_nodes': tree_nodes,
+                'cache': get_global_cache().stats(),
                 'limits': {
                     'max_nodes': fixture.limits.max_nodes,
                     'max_depth': fixture.limits.max_depth,

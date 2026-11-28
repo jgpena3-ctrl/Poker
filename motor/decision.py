@@ -465,6 +465,11 @@ class EvTable:
     # Metadata informativo solamente; no participa en EV, ranking ni elección.
     model_evidence: Optional[dict] = field(default=None, repr=False,
                                            compare=False)
+    # Metadata preflop: tipo y tamaño de la subida recomendada (si aplica).
+    preflop_raise_type: Optional[str] = field(default=None, repr=False,
+                                              compare=False)
+    preflop_raise_to: Optional[float] = field(default=None, repr=False,
+                                             compare=False)
 
     def best(self, candidates=None) -> Tuple[str, float]:
         """La etiqueta con mejor EV **finito**, para PINTAR. No para decidir.

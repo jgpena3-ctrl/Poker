@@ -486,13 +486,16 @@ def test_step_marca_estado_cuando_hay_recomendacion(asis):
 
 
 def test_step_conserva_abstencion_preflop_sin_convertirla_en_fold(asis):
+    # Nodo BB vs 3-bet sin 4B/Call_3B: la cobertura falta y el paso debe
+    # conservar la abstención (None), no inventar un fold ni marcar el estado.
     _step_fixture(asis, None)
     asis.rec.hand = _pf_hand([
         {'pos': 'BB', 'action': 'b', 'amount': 1.0},
-        {'pos': 'BTN', 'action': 'r', 'amount': 2.5},
+        {'pos': 'UTG', 'action': 'r', 'amount': 2.5},
+        {'pos': 'SB', 'action': 'r', 'amount': 8.0},
     ])
     asis.recomendacion = lambda *a, **k: asis._recom_preflop(
-        _pf_state(), ['As', 'Ks'], 'SB', 0.0, 2.0, 2.5,
+        _pf_state(), ['As', 'Ks'], 'BB', 1.0, 5.0, 8.0,
         'TIBURON', 'x', None, False)
 
     res = asis.step(_live_state(), None, None, log=lambda _m: None,
@@ -501,7 +504,8 @@ def test_step_conserva_abstencion_preflop_sin_convertirla_en_fold(asis):
     assert res is None
     assert asis.last_reco_key is None
     assert asis.last_reco_reason.startswith('preflop_coverage_unusable:')
-    assert 'Call_OR_SB_vs_BTN' in asis.last_reco_reason
+    assert 'Call_3B_BB_vs_SB' in asis.last_reco_reason
+    assert '4B_BB_vs_SB' in asis.last_reco_reason
 
 
 # ---------------------------------------------------------------------------
@@ -583,20 +587,20 @@ def test_recom_preflop_limp_bb_check_o_subir(asis):
     assert evs2.best()[0] == 'subir'
 
 
-def test_recom_preflop_rol_no_inventa_call_limp_o_fold(asis):
-    # La tabla ROL_MP indica 0% de raise para 87o, pero no separa over-limp
-    # de fold; sin Call_Limp/fold no se inventa una distribución pasiva.
+def test_recom_preflop_rol_fold_binario(asis):
+    # Politica restringida ROL_FOLD: la tabla ROL_MP da 0% de raise para 87o.
+    # Al ser binaria, el residuo se resuelve como fold explicito; no se
+    # inventa over-limp ni call.
     asis.rec.hand = _pf_hand([
         {'pos': 'BB', 'action': 'b', 'amount': 1.0},
         {'pos': 'UTG', 'action': 'c', 'amount': 1.0},
     ])
     evs = asis._recom_preflop(_pf_state(), ['8c', '7h'], 'MP', 0.0, 1.0,
                               1.0, 'PEZ', 'x', None, False)
-    assert evs is None
-    assert asis.last_reco_reason == (
-        'preflop_distribution_incomplete:'
-        'ROL_MP_missing_call_limp_fold_split')
-    assert asis.last_preflop_abstention is not None
+    assert evs is not None
+    assert evs.ev == {'retirar': 1.0}
+    assert evs.best()[0] == 'retirar'
+    assert asis.last_preflop_abstention is None
 
 
 def test_recom_preflop_vs_5bet_call(asis):
@@ -615,21 +619,19 @@ def test_recom_preflop_vs_5bet_call(asis):
     assert evs.best()[0] == 'igualar'
 
 
-def test_recom_preflop_sb_sin_call_or_se_abstiene(asis):
-    # SB vs apertura: falta Call_OR_SB_* → cobertura incompleta. No se
-    # inventa un call 0 ni se convierte la ausencia en fold: se abstiene.
+def test_recom_preflop_sb_vs_btn_3b_fold(asis):
+    # Politica restringida 3B_FOLD: SB vs apertura BTN solo decide 3-bet o
+    # fold. AKs tiene 3B=1.0, por lo que sube; no se usa Call_OR.
     asis.rec.hand = _pf_hand([
         {'pos': 'BB', 'action': 'b', 'amount': 1.0},
         {'pos': 'BTN', 'action': 'r', 'amount': 2.5},
     ])
     evs = asis._recom_preflop(_pf_state(), ['As', 'Ks'], 'SB', 0.0, 2.0,
                               2.5, 'TIBURON', 'x', None, False)
-    assert evs is None
-    assert asis.last_reco_reason.startswith('preflop_coverage_unusable:')
-    assert 'Call_OR_SB_vs_BTN' in asis.last_reco_reason
-    assert asis.last_preflop_abstention is not None
-    assert any(not item['usable']
-               for item in asis.last_preflop_abstention['coverage'])
+    assert evs is not None
+    assert evs.ev == {'subir': 1.0}
+    assert evs.best()[0] == 'subir'
+    assert asis.last_preflop_abstention is None
 
 
 def test_recom_preflop_bb_sin_call_3bet_se_abstiene(asis):
@@ -647,21 +649,64 @@ def test_recom_preflop_bb_sin_call_3bet_se_abstiene(asis):
     assert '4B_BB_vs_SB' in asis.last_reco_reason
 
 
-def test_recom_preflop_suma_100(asis):
-    # 44 vs apertura MP en BB: 3B=0.25 + Call_OR=1.0 (suma 1.25) → se escala
-    # a 0.20/0.80 y la suma de acciones mostrada es exactamente 100%.
+def test_recom_preflop_3b_no_binario_se_abstiene(asis):
+    # Politica restringida 3B_FOLD: 44 vs apertura MP en BB tiene 3B=0.25.
+    # Una frecuencia no binaria no define la política 3-bet/fold, así que se
+    # abstiene en vez de inventar un call o normalizar el residuo.
     asis.rec.hand = _pf_hand([
         {'pos': 'BB', 'action': 'b', 'amount': 1.0},
         {'pos': 'MP', 'action': 'r', 'amount': 2.5},
     ])
     evs = asis._recom_preflop(_pf_state(), ['4c', '4d'], 'BB', 1.0, 3.5,
                               2.5, 'TIBURON', 'x', None, False)
-    assert evs is not None
-    total = sum(evs.ev.values())
-    assert abs(total - 1.0) < 1e-9, f'suma={total:.3f}'
-    assert evs.ev['igualar'] == pytest.approx(0.8)
-    assert evs.ev['subir'] == pytest.approx(0.2)
-    assert evs.best()[0] == 'igualar'
+    assert evs is None
+    assert asis.last_reco_reason == (
+        'preflop_distribution_incomplete:'
+        '3B_BB_non_binary_value=0.250')
+    assert asis.last_preflop_abstention is not None
+
+
+def test_diagnostico_abstencion_preflop_categoriza_y_cuenta(asis):
+    # El contador es diagnóstico y en memoria: no cambia la abstención.
+    asis.rec.hand = _pf_hand([
+        {'pos': 'BB', 'action': 'b', 'amount': 1.0},
+        {'pos': 'MP', 'action': 'r', 'amount': 2.5},
+    ])
+    assert asis._recom_preflop(
+        _pf_state(), ['4c', '4d'], 'BB', 1.0, 3.5, 2.5,
+        'TIBURON', 'x', None, False) is None
+    summary = asis.abstention_summary()
+    assert summary['total'] == 1
+    assert summary['by_category'] == {'strategic': 1}
+    assert summary['by_node'] == {'preflop': 1}
+    row = summary['rows'][0]
+    assert row['hero_pos'] == 'BB'
+    assert row['street'] == 'preflop'
+    assert row['facing'] == 'open'
+    assert row['reason'].startswith('preflop_distribution_incomplete:')
+
+
+def test_diagnostico_abstencion_separa_cobertura_e_integridad(asis):
+    asis._record_abstention(
+        'postflop', 'multiway_no_soportado: 2 rivales',
+        hero_pos='BTN', street='flop', facing='bet')
+    asis._record_abstention(
+        'postflop', 'multiway_no_soportado: 2 rivales',
+        hero_pos='BTN', street='flop', facing='bet')
+    asis._record_abstention(
+        'preflop', 'preflop_coverage_unusable:Call_OR_SB_vs_BTN',
+        hero_pos='SB', street='preflop', facing='open')
+    asis._record_abstention(
+        'postflop', 'postflop_range_incomplete:missing_likelihood',
+        hero_pos='BB', street='turn', facing='none')
+    asis._record_abstention(
+        'preflop', 'preflop_sequence_unresolved:unknown',
+        hero_pos='CO', street='preflop', facing=None)
+    summary = asis.abstention_summary()
+    assert summary['total'] == 5
+    assert summary['by_category'] == {'coverage': 4, 'integrity': 1}
+    assert summary['by_node'] == {'preflop': 2, 'postflop': 3}
+    assert summary['by_reason']['multiway_no_soportado: 2 rivales'] == 2
 
 
 # ---------------------------------------------------------------------------

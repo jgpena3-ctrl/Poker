@@ -288,6 +288,9 @@ class LiveParityAssistant:
         self._last_frame_fingerprint: Optional[str] = None
         self._startup_pending_ids: set = set()
         self._startup_registry_error: Optional[str] = None
+        # Diagnóstico efímero. Incluye también rechazos de las puertas HU que
+        # ocurren antes de invocar asistente_live; nunca se persiste.
+        self.abstention_diagnostics: dict = {}
         self._load_startup_pending_predictions()
         self._data_snapshot_id = _sha256_file(
             Path(self.config.parity_hands_path))
@@ -530,7 +533,79 @@ class LiveParityAssistant:
             analysis = self._analyze(source, require_turn=require_turn,
                                      force_reco=force_reco)
             self._last_analysis = analysis
+            if analysis.prediction is None:
+                self._record_abstention(analysis)
             return analysis
+
+    @staticmethod
+    def _abstention_category(reason: Any) -> str:
+        text = str(reason or '')
+        coverage_prefixes = (
+            'initial_range_unresolved_or_uncovered',
+            'initial_range_empty_after_blockers',
+            'postflop_range_incomplete',
+            'postflop_action_without_supported_likelihood',
+            'zero_likelihood_without_action_observations',
+            'postflop_likelihood_provenance_unavailable',
+            'preflop_coverage_unusable',
+            'multiway_no_soportado',
+        )
+        if text.startswith(coverage_prefixes):
+            return 'coverage'
+        if text.startswith('preflop_distribution_incomplete'):
+            if any(marker in text for marker in (
+                    'non_binary_value', 'not_covered_by_policy',
+                    'check_not_legal_to_call')):
+                return 'strategic'
+            return 'coverage'
+        if text.startswith('preflop_distribution_unavailable'):
+            return ('strategic' if 'not_covered_by_policy' in text
+                    else 'coverage')
+        return 'integrity'
+
+    def _record_abstention(self, analysis: ParityAnalysis) -> None:
+        reason = (analysis.canonical_reason
+                  or analysis.state.reason or analysis.state.status
+                  or 'unknown')
+        street = analysis.state.street or 'unknown'
+        to_call = _finite(analysis.state.to_call)
+        facing = ('unknown' if to_call is None else
+                  'facing' if to_call > 1e-9 else 'none')
+        node = 'preflop' if street == 'preflop' else 'postflop'
+        category = self._abstention_category(reason)
+        key = (node, str(reason), str(analysis.state.hero_position or ''),
+               str(street), facing, category)
+        self.abstention_diagnostics[key] = (
+            self.abstention_diagnostics.get(key, 0) + 1)
+
+    def abstention_summary(self) -> dict:
+        """Distribución de rechazos HU vistos en esta instancia, en memoria."""
+        rows = []
+        for key, count in self.abstention_diagnostics.items():
+            node, reason, hero_position, street, facing, category = key
+            rows.append({
+                'node': node, 'reason': reason, 'hero_pos': hero_position,
+                'street': street, 'facing': facing, 'category': category,
+                'count': int(count),
+            })
+        rows.sort(key=lambda row: (row['node'], row['category'],
+                                   row['reason'], row['hero_pos']))
+        by_category: dict = {}
+        by_node: dict = {}
+        by_reason: dict = {}
+        for row in rows:
+            count = row['count']
+            by_category[row['category']] = (
+                by_category.get(row['category'], 0) + count)
+            by_node[row['node']] = by_node.get(row['node'], 0) + count
+            by_reason[row['reason']] = by_reason.get(row['reason'], 0) + count
+        return {
+            'total': sum(row['count'] for row in rows),
+            'by_category': by_category,
+            'by_node': by_node,
+            'by_reason': by_reason,
+            'rows': rows,
+        }
 
     def _analyze(self, source: Any = None, *, require_turn: bool = False,
                  force_reco: bool = True) -> ParityAnalysis:
