@@ -462,12 +462,21 @@ class EvTable:
     ev: Dict[str, float] = field(default_factory=dict)
     pot: float = 0.0
     hero_equity: float = 0.0
+    # Alcance de la decisión: 'postflop' (actual), 'preflop_only' (histórico),
+    # 'none' (sin recomendación, no se instancia).
+    decision_scope: str = 'none'
     # Metadata informativo solamente; no participa en EV, ranking ni elección.
     model_evidence: Optional[dict] = field(default=None, repr=False,
                                            compare=False)
-    # Metadata preflop: tipo y tamaño de la subida recomendada (si aplica).
-    preflop_raise_type: Optional[str] = field(default=None, repr=False,
+    # Contexto histórico preflop cuando decision_scope == 'preflop_only'.
+    historical_preflop: Optional[dict] = field(default=None, repr=False,
                                               compare=False)
+    def __post_init__(self):
+        if self.historical_preflop is not None:
+            self.historical_preflop = {
+                k: (dict(v) if isinstance(v, dict) else v)
+                for k, v in self.historical_preflop.items()
+            }
     preflop_raise_to: Optional[float] = field(default=None, repr=False,
                                              compare=False)
 
@@ -684,4 +693,5 @@ def compute_evs(hero_codes, board_codes, villain_reach=None,
         ok = set(candidates) | {'fold'}
         ev = {k: v for k, v in ev.items() if k in ok}
 
-    return EvTable(ev=ev, pot=pot, hero_equity=equity_mean)
+    return EvTable(ev=ev, pot=pot, hero_equity=equity_mean,
+                   decision_scope='postflop')

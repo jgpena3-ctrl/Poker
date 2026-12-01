@@ -30,6 +30,92 @@ from motor.asistente_live import Asistente  # noqa: E402
 DEFAULT_HANDS_DB = os.path.join(_ROOT, 'data', 'hands_db.jsonl')
 
 
+def _preflop_provenance(evs):
+    """Resumen breve de la procedencia de una recomendación preflop."""
+    audit = getattr(evs, 'preflop_table_audit', None) or []
+    parts = []
+    for item in audit:
+        if not isinstance(item, dict):
+            continue
+        state = item.get('coverage_state')
+        if state == 'exact':
+            parts.append('tabla exacta')
+        elif state == 'alias':
+            parts.append('alias %s' % item.get('source_key'))
+        elif state == 'coverage_gap' and item.get('fallback_used'):
+            parts.append('fallback %s' % item.get('source_key'))
+        elif state == 'provisional':
+            parts.append('provisional')
+    seen = set()
+    out = []
+    for part in parts:
+        if part not in seen:
+            seen.add(part)
+            out.append(part)
+    return ', '.join(out)
+
+
+def _reco_summary(evs, label):
+    """Texto breve para el panel de recomendación.
+
+    Distingue explícitamente entre tabla exacta/alias/fallback, política
+    provisional y contexto histórico. No presenta una política provisional
+    como si fuera una tabla. Un cálculo fuera del turno real se marca como
+    PREVIEW y nunca se presenta como recomendación accionable.
+    """
+    summary, provisional = _reco_summary_base(evs, label)
+    if getattr(evs, 'preview', False):
+        return ('[PREVIEW — no es el turno del héroe] ' + summary, True)
+    return summary, provisional
+
+
+def _reco_summary_base(evs, label):
+    """Resumen sin la etiqueta PREVIEW (ver `_reco_summary`)."""
+    me = getattr(evs, 'model_evidence', None) or {}
+    scope = getattr(evs, 'decision_scope', 'postflop')
+
+    if me.get('strategy_basis') == 'heuristic_no_range':
+        choice = getattr(evs, 'chosen', None)
+        return (
+            f'MEJOR: {choice}  (PROVISIONAL, sin rango rival)  '
+            f'·  pot_odds={me.get("pot_odds")}  '
+            f'·  incertidumbre={me.get("uncertainty", "high")}  '
+            f'·  {me.get("policy_provenance")}  ·  vs {label}',
+            True)
+
+    if scope == 'preflop_only':
+        hist = getattr(evs, 'historical_preflop', None) or {}
+        action = hist.get('action')
+        return (
+            f'Última recomendación preflop: {action}. '
+            f'Solo contexto histórico; sin recomendación para la acción actual',
+            False)
+
+    best = evs.best()
+    choice = getattr(evs, 'chosen', best[0])
+    if getattr(evs, 'preflop', False):
+        freq = evs.ev.get(choice, best[1])
+        if me.get('provisional'):
+            return (
+                f'MEJOR: {choice} · {freq:.0%} '
+                f'(PROVISIONAL, sin tabla) · '
+                f'incertidumbre={me.get("uncertainty", "high")} · '
+                f'{me.get("policy")} · vs {label}',
+                True)
+        prov = _preflop_provenance(evs)
+        suffix = f', {prov}' if prov else ''
+        return (
+            f'MEJOR: {choice} · {freq:.0%} '
+            f'(matriz preflop{suffix}) · vs {label}',
+            False)
+
+    spot = getattr(evs, 'spot', 'postflop')
+    return (
+        f'MEJOR: {choice} {evs.ev.get(choice, best[1]):+.2f} BB'
+        f'  ·  {spot}  ·  vs {label}',
+        False)
+
+
 class AsistenteLiveGUI:
     PLAYER_LABELS = [
         ('hero', 'Hero'),
@@ -352,17 +438,7 @@ class AsistenteLiveGUI:
                                                     'green'))
 
         def on_reco(text, evs, sit, label):
-            best = evs.best()
-            if getattr(evs, 'preflop', False):
-                choice = getattr(evs, 'chosen', best[0])
-                summary = (f'MEJOR: {choice} · '
-                           f'{evs.ev.get(choice, best[1]):.0%} '
-                           f'(matriz preflop)  ·  vs {label}')
-            else:
-                choice = getattr(evs, 'chosen', best[0])
-                spot = getattr(evs, 'spot', 'postflop')
-                summary = (f'MEJOR: {choice} {evs.ev.get(choice, best[1]):+.2f} BB'
-                           f'  ·  {spot}  ·  vs {label}')
+            summary, _prov = _reco_summary(evs, label)
             self.log_queue.put(('reco', summary, text))
             self.log_queue.put(('log', ''))
 
@@ -442,18 +518,9 @@ class AsistenteLiveGUI:
             self._log(f'  {p:>6} stake={sk_s:>6} bet={bt_s:>6} state={st or "-"}')
 
         def on_reco(text, evs, sit, label):
-            best = evs.best()
-            if getattr(evs, 'preflop', False):
-                choice = getattr(evs, 'chosen', best[0])
-                summary = (f'MEJOR: {choice} · '
-                           f'{evs.ev.get(choice, best[1]):.0%} '
-                           f'(matriz preflop)  ·  vs {label}')
-            else:
-                choice = getattr(evs, 'chosen', best[0])
-                spot = getattr(evs, 'spot', 'postflop')
-                summary = (f'MEJOR: {choice} {evs.ev.get(choice, best[1]):+.2f} BB'
-                           f'  ·  {spot}  ·  vs {label}')
+            summary, _prov = _reco_summary(evs, label)
             self.log_queue.put(('reco', summary, text))
+            self.log_queue.put(('log', ''))
 
         before_id = self.asis.rec.hand_id if self.asis.rec.hand else None
         res = self.asis.step(state, img_arr, pil, log=self._log,

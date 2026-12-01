@@ -485,6 +485,22 @@ def test_step_marca_estado_cuando_hay_recomendacion(asis):
     assert asis.last_reco_key == 'K'
 
 
+def test_step_no_cachea_preview_fuera_del_turno_real(asis):
+    from types import SimpleNamespace
+    _step_fixture(asis, None)
+    asis._next_to_act = lambda state, hero_pid=None: False
+
+    def preview_recommendation(*args, **kwargs):
+        return SimpleNamespace(preview=kwargs.get('preview', False))
+
+    asis.recomendacion = preview_recommendation
+    result = asis.step(_live_state(), None, None, log=lambda _m: None,
+                       require_turn=False)
+
+    assert result.preview is True
+    assert asis.last_reco_key is None
+
+
 def test_step_conserva_abstencion_preflop_sin_convertirla_en_fold(asis):
     # Nodo BB vs 3-bet sin 4B/Call_3B: la cobertura falta y el paso debe
     # conservar la abstención (None), no inventar un fold ni marcar el estado.
@@ -504,8 +520,7 @@ def test_step_conserva_abstencion_preflop_sin_convertirla_en_fold(asis):
     assert res is None
     assert asis.last_reco_key is None
     assert asis.last_reco_reason.startswith('preflop_coverage_unusable:')
-    assert 'Call_3B_BB_vs_SB' in asis.last_reco_reason
-    assert '4B_BB_vs_SB' in asis.last_reco_reason
+    assert 'Call_3B_BB' in asis.last_reco_reason
 
 
 # ---------------------------------------------------------------------------
@@ -619,18 +634,21 @@ def test_recom_preflop_vs_5bet_call(asis):
     assert evs.best()[0] == 'igualar'
 
 
-def test_recom_preflop_sb_vs_btn_3b_fold(asis):
-    # Politica restringida 3B_FOLD: SB vs apertura BTN solo decide 3-bet o
-    # fold. AKs tiene 3B=1.0, por lo que sube; no se usa Call_OR.
+def test_recom_preflop_sb_vs_btn_call_or_provisional(asis):
+    # Politica provisional Call_OR_SB: SB vs apertura BTN usa pot odds/stack.
+    # AKs: precio 2.5/(2.0+2.5)=0.556 > 0.40 -> fold.
     asis.rec.hand = _pf_hand([
         {'pos': 'BB', 'action': 'b', 'amount': 1.0},
         {'pos': 'BTN', 'action': 'r', 'amount': 2.5},
     ])
     evs = asis._recom_preflop(_pf_state(), ['As', 'Ks'], 'SB', 0.0, 2.0,
-                              2.5, 'TIBURON', 'x', None, False)
+                              2.5, 'TIBURON', 'x', None, False,
+                              effective_stack=90.0)
     assert evs is not None
-    assert evs.ev == {'subir': 1.0}
-    assert evs.best()[0] == 'subir'
+    assert evs.decision_scope == 'preflop'
+    assert evs.ev == {'retirar': 1.0}
+    assert evs.model_evidence['policy'] == (
+        'preflop_policy:provisional:call_or_sb_pot_odds_v2')
     assert asis.last_preflop_abstention is None
 
 
@@ -645,8 +663,7 @@ def test_recom_preflop_bb_sin_call_3bet_se_abstiene(asis):
                               8.0, 'TIBURON', 'x', None, False)
     assert evs is None
     assert asis.last_reco_reason.startswith('preflop_coverage_unusable:')
-    assert 'Call_3B_BB_vs_SB' in asis.last_reco_reason
-    assert '4B_BB_vs_SB' in asis.last_reco_reason
+    assert 'Call_3B_BB' in asis.last_reco_reason
 
 
 def test_recom_preflop_3b_no_binario_se_abstiene(asis):

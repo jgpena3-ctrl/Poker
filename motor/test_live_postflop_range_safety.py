@@ -141,8 +141,10 @@ def test_preflop_history_missing_ambiguous_o_incompleto_no_inventa_nodo():
         {'pos': 'UTG', 'action': 'r', 'amount': 2.5},
         {'pos': 'UTG', 'action': 'r', 'amount': 8.0},
     ]), 'UTG')
-    assert repeated['status'] == 'unresolved'
-    assert repeated['reason'] == 'multiple_preflop_decisions_unmodeled'
+    assert repeated['status'] == 'resolved'
+    assert repeated['range_provenance'] == 'proxy:first_action'
+    assert repeated['multiple_decisions_ignored'] is True
+    assert repeated['voluntary_decisions_count'] == 2
 
 
 def test_tabla_preflop_faltante_abstiene_antes_de_consultar_prior_plano():

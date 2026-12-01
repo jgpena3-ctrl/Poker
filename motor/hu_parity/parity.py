@@ -119,7 +119,8 @@ class SnapshotCollector:
         self.actions_seen_count: Optional[int] = None
 
     def record_decision(self, snapshot, *, hand_id=None, street=None,
-                        hero_position=None, actions_seen_count=None):
+                        hero_position=None, actions_seen_count=None,
+                        fingerprint=None, preview=False):
         self.snapshot = _json_safe(dict(snapshot))
         self.hand_id = hand_id
         self.street = street
@@ -129,7 +130,8 @@ class SnapshotCollector:
             self.decision_id = self.secondary.record_decision(
                 self.snapshot, hand_id=hand_id, street=street,
                 hero_position=hero_position,
-                actions_seen_count=actions_seen_count)
+                actions_seen_count=actions_seen_count,
+                fingerprint=fingerprint, preview=preview)
         else:
             self.decision_id = uuid.uuid4().hex
         return self.decision_id

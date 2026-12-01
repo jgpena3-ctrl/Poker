@@ -1072,6 +1072,24 @@ class LiveRecorder:
             if bet is None or bet <= 0:
                 continue
 
+            # Ciega fuera de BB (straddle/dead blind): si una posición de
+            # MP a BTN muestra una apuesta de ~1 BB y todos los jugadores que
+            # actúan antes que ella no han jugado (ni bet, ni limp, ni fold),
+            # esa apuesta es una ciega fuera de posición, no un call.
+            # (issue H_1586: BTN con 1 BB leído como call)
+            if pos_name in ('MP', 'CO', 'BTN'):
+                prior_positions = PREFLOP_ORDER[:PREFLOP_ORDER.index(pos_name)]
+                prior_acted = any(
+                    (bids.get(pp) is not None and bids.get(pp) > 0)
+                    for pp in prior_positions)
+                prior_folded = any(pp in self._folded_positions
+                                   for pp in prior_positions)
+                if (abs(bet - self._blind_bb) <= 0.1
+                        and not prior_acted and not prior_folded):
+                    self._add_action('preflop', pos_name, 'p',
+                                     round(self._blind_bb, 2), 'observed')
+                    continue
+
             if pos_name == 'SB':
                 if bet <= self._blind_sb + 0.05:
                     continue
@@ -1335,9 +1353,10 @@ class LiveRecorder:
                 if not self._dup(street, pos_name, amt):
                     actions.append((street, pos_name, atype, round(amt, 2)))
                     self._inferred_action_keys.add((street, pos_name, round(amt, 2)))
-                    if atype in ('b', 'r'):
-                        has_bet = True
-                        run_max = max(run_max, amt)
+                    # Un all-in actualiza la apuesta viva aunque sea call: quien
+                    # paga despues debe verse como call, no como raise.
+                    has_bet = True
+                    run_max = max(run_max, amt)
                 continue
 
             # ---- Fold: estaba en la mano y ahora difuminado/inactivo ----
@@ -2336,12 +2355,11 @@ class LiveRecorder:
                     pot_calculated_noninflated=noninflated,
                     fold_win=fold_win,
                     difference=round(abs(pot_read - calculated), 2))
-        # Lo leído (OCR) tiene prioridad sobre lo calculado desde stacks cuando
-        # la diferencia está dentro del rango de error: el cálculo acumula
-        # errores de redondeo. (issue: prioridad invertida)
-        if pot_read is not None and (abs(pot_read - calculated) <= tol
-                                    or (fold_win
-                                        and abs(pot_read - noninflated) <= tol)):
+        # El bote inflado (gross - rake en victoria por fold) se conserva en
+        # final_pot. Lo leído (OCR) solo tiene prioridad cuando confirma el
+        # calculado (no cuando es la version no inflada de un fold win).
+        if (not fold_win and pot_read is not None
+                and abs(pot_read - calculated) <= tol):
             self.hand['final_pot'] = round(pot_read, 1)
         else:
             self.hand['final_pot'] = round(calculated, 1)

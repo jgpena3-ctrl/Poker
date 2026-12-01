@@ -11,7 +11,7 @@ import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Mapping, Optional, Tuple
+from typing import Any, Callable, Dict, Mapping, Optional, Tuple
 
 import numpy as np
 
@@ -68,6 +68,7 @@ class ExperimentalAnalysis:
     capture_source: str
     captured_at: str
     elapsed_ms: Mapping[str, float] = field(default_factory=dict)
+    postflop_facing_bet: Optional[Dict[str, Any]] = None
 
     @property
     def has_decision(self) -> bool:
@@ -90,6 +91,7 @@ class ExperimentalAnalysis:
             'ev': self.ev_result.as_dict() if self.ev_result else None,
             'selected_action': self.selected_action,
             'provisional_selected_action': self.provisional_selected_action,
+            'postflop_facing_bet': self.postflop_facing_bet,
             'legal_actions': list(self.legal_actions),
             'uncertainty_reasons': list(self.uncertainty_reasons),
             'assumptions': list(self.assumptions),
@@ -297,6 +299,15 @@ class HUExperimentalAssistant:
             'La equity se calcula contra el prior plano y no demuestra ventaja estrategica.',
             'La seleccion es provisional y no una decision demostrada.',
         )
+        # Politica provisional postflop facing-bet (HU-READY-13), solo experimental.
+        provisional_facing_bet = None
+        if (state.street != 'preflop' and state.to_call is not None
+                and state.to_call > 0 and state.ready
+                and len(state.active_seats) == 2
+                and state.villain_seat is not None
+                and state.hero_cards and len(state.hero_cards) == 2
+                and state.board):
+            provisional_facing_bet = self.postflop_facing_bet_provisional(state)
         elapsed = (time.perf_counter() - started) * 1000.0
         return ExperimentalAnalysis(
             state=state,
@@ -320,6 +331,7 @@ class HUExperimentalAssistant:
             capture_source=frame.source,
             captured_at=frame.captured_at,
             elapsed_ms={'analysis': elapsed},
+            postflop_facing_bet=provisional_facing_bet,
         )
 
     def _empty_analysis(self, state: HUState, frame: CapturedFrame,
@@ -482,6 +494,31 @@ class HUExperimentalAssistant:
             notes=notes,
         )
         return self.registry.register_outcome(outcome)
+
+    def postflop_facing_bet_provisional(self, state: HUState) -> Optional[Dict[str, Any]]:
+        """Aplica la política provisional postflop facing-bet sin rango rival.
+
+        Componente experimental aislado. No modifica el flujo principal.
+        Devuelve None si el estado no es elegible.
+        """
+        if not state.ready or state.street == 'preflop':
+            return None
+        if len(state.active_seats) != 2 or state.villain_seat is None:
+            return None
+        if state.to_call is None or state.to_call <= 0:
+            return None
+        if state.pot is None or state.hero_stack is None or state.villain_stack is None:
+            return None
+        from .postflop_facing_bet import postflop_facing_bet_provisional as _pol
+        effective_stack = min(state.hero_stack, state.villain_stack)
+        result = _pol(
+            hero=list(state.hero_cards),
+            board=list(state.board),
+            pot=state.pot,
+            to_call=state.to_call,
+            stack=effective_stack,
+        )
+        return result
 
     def verify(self) -> VerificationResult:
         return self.registry.verify_integrity()

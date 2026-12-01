@@ -550,6 +550,11 @@ class HUExperimentalGUI:
             analysis.selected_action
             or analysis.provisional_selected_action
             or getattr(analysis, 'live_recommendation', None))
+        # Politica provisional postflop facing-bet (HU-READY-13), solo experimental.
+        pfbb = getattr(analysis, 'postflop_facing_bet', None)
+        if pfbb is not None and pfbb.get('action') and not new_recommendation:
+            new_recommendation = pfbb['action']
+            self._last_pfbb = pfbb
 
         # Una mano nueva invalida la recomendacion anterior. Mientras la mano
         # siga siendo la misma, se conserva la ultima recomendacion valida en
@@ -593,7 +598,15 @@ class HUExperimentalGUI:
         block = getattr(analysis, 'recorder_snapshot', None)
         if block is not None and block.contradictions:
             pieces.append('contradicciones: %d' % len(block.contradictions))
-        self.reco_detail_var.set(' | '.join(pieces))
+        pfbb = getattr(self, '_last_pfbb', None)
+        if pfbb is not None and pfbb.get('action') and pfbb.get('action') == recommendation:
+            pieces.append('provisional: %s (sin rango rival)' % pfbb['policy_provenance'])
+            pieces.append('pot_odds: %s' % (
+                '%.3f' % pfbb['pot_odds'] if pfbb.get('pot_odds') is not None
+                else 'n/a'))
+            pieces.append('incertidumbre: alta')
+            if pfbb.get('economic_state_validated') is False:
+                pieces.append('estado economico no validado')
         self._set_reco_text(self.reco_var.get(), self.reco_detail_var.get())
 
     @staticmethod
